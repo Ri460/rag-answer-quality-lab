@@ -8,8 +8,6 @@ import json
 import re
 from pathlib import Path
 
-from pypdf import PdfReader
-
 from . import config
 
 _PAGE_NUMBER_RE = re.compile(r"^[\s\-]*(\d{1,4}|[ivxlc]{1,6})[\s\-]*$")
@@ -17,6 +15,10 @@ _PAGE_NUMBER_RE = re.compile(r"^[\s\-]*(\d{1,4}|[ivxlc]{1,6})[\s\-]*$")
 
 def read_pdf_pages(pdf_path):
     """One string per page. Blank pages come back as empty strings."""
+    # Imported here so that importing raglab.chunk (the web demo does, for the
+    # Chunk type) does not require pypdf. Only PDF extraction needs it.
+    from pypdf import PdfReader
+
     reader = PdfReader(str(pdf_path))
     pages = []
     for page in reader.pages:
@@ -71,6 +73,8 @@ def clean_document(pages):
 def guess_title(pages, pdf_path):
     """Prefer the PDF's own title metadata, then the first real line of page one."""
     try:
+        from pypdf import PdfReader
+
         meta = PdfReader(str(pdf_path)).metadata or {}
         title = (meta.get("/Title") or "").strip()
         if len(title) > 8:
