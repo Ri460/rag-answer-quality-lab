@@ -177,7 +177,8 @@
   .passage .rank {
     font: 500 12px/1.9 var(--mono); color: var(--faint); text-align: right; font-variant-numeric: tabular-nums;
   }
-  .passage-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .passage-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: nowrap; }
+  .passage-head > div { min-width: 0; }
   .doc-title { font-size: 14px; font-weight: 600; letter-spacing: -0.005em; }
   .doc-meta { font: 400 11.5px/1.5 var(--mono); color: var(--faint); margin-left: 8px; white-space: nowrap; }
   .score { font: 500 11px/1 var(--mono); color: var(--muted); background: var(--paper); border: 1px solid var(--line-soft); border-radius: 5px; padding: 4px 6px; white-space: nowrap; }
