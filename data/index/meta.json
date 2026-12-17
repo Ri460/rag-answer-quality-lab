@@ -1,0 +1,190 @@
+{
+  "chunk_label": "180w-40o",
+  "chunk_words": 180,
+  "overlap_words": 40,
+  "documents": [
+    {
+      "doc_id": "800-115",
+      "title": "Technical Guide to Information Security Testing and Assessment",
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-115.pdf",
+      "pages": 80,
+      "words": 33788
+    },
+    {
+      "doc_id": "800-122",
+      "title": "Guide to Protecting the Confidentiality of Personally Identifiable Information (PII)",
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-122.pdf",
+      "pages": 59,
+      "words": 23711
+    },
+    {
+      "doc_id": "800-123",
+      "title": "Guide to General Server Security",
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-123.pdf",
+      "pages": 53,
+      "words": 19342
+    },
+    {
+      "doc_id": "800-124r2",
+      "title": "Guidelines for Managing the Security of Mobile Devices in the Enterprise",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-124r2.pdf",
+      "pages": 61,
+      "words": 22970
+    },
+    {
+      "doc_id": "800-137",
+      "title": "Information Security Continuous Monitoring (ISCM) for Federal Information Systems and Organizations",
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-137.pdf",
+      "pages": 80,
+      "words": 28968
+    },
+    {
+      "doc_id": "800-144",
+      "title": "Guidelines on Security and Privacy in Public Cloud Computing",
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-144.pdf",
+      "pages": 80,
+      "words": 30996
+    },
+    {
+      "doc_id": "800-150",
+      "title": "Guide to Cyber Threat Information Sharing",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-150.pdf",
+      "pages": 43,
+      "words": 16335
+    },
+    {
+      "doc_id": "800-160v1r1",
+      "title": "Engineering Trustworthy Secure Systems",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-160v1r1.pdf",
+      "pages": 195,
+      "words": 68492
+    },
+    {
+      "doc_id": "800-171r3",
+      "title": "Protecting Controlled Unclassified Information in Nonfederal Systems and Organizations",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-171r3.pdf",
+      "pages": 120,
+      "words": 32115
+    },
+    {
+      "doc_id": "800-190",
+      "title": "Application Container Security Guide",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-190.pdf",
+      "pages": 63,
+      "words": 21018
+    },
+    {
+      "doc_id": "800-204",
+      "title": "Security Strategies for Microservices-based Application Systems",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-204.pdf",
+      "pages": 50,
+      "words": 16533
+    },
+    {
+      "doc_id": "800-207",
+      "title": "Zero Trust Architecture",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207.pdf",
+      "pages": 59,
+      "words": 21311
+    },
+    {
+      "doc_id": "800-209",
+      "title": "Security Guidelines for Storage Infrastructure",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-209.pdf",
+      "pages": 79,
+      "words": 28961
+    },
+    {
+      "doc_id": "800-218",
+      "title": "Secure Software Development Framework (SSDF) Version 1.1",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf",
+      "pages": 36,
+      "words": 13767
+    },
+    {
+      "doc_id": "800-30r1",
+      "title": "Guide for Conducting Risk Assessments",
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-30r1.pdf",
+      "pages": 95,
+      "words": 41508
+    },
+    {
+      "doc_id": "800-37r2",
+      "title": "Risk Management Framework for Information Systems and Organizations",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-37r2.pdf",
+      "pages": 183,
+      "words": 71914
+    },
+    {
+      "doc_id": "800-40r4",
+      "title": "Guide to Enterprise Patch Management Planning: Preventive Maintenance for Technology",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-40r4.pdf",
+      "pages": 28,
+      "words": 9674
+    },
+    {
+      "doc_id": "800-52r2",
+      "title": "Guidelines for the Selection Configuration and Use of Transport Layer Security (TLS) Implementations",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-52r2.pdf",
+      "pages": 72,
+      "words": 24660
+    },
+    {
+      "doc_id": "800-53r5",
+      "title": "Security and Privacy Controls for Information Systems and Organizations",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf",
+      "pages": 492,
+      "words": 185554
+    },
+    {
+      "doc_id": "800-57pt1r5",
+      "title": "Recommendation for Key Management: Part 1 - General",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-57pt1r5.pdf",
+      "pages": 171,
+      "words": 67872
+    },
+    {
+      "doc_id": "800-61r3",
+      "title": "Incident Response Recommendations and Considerations for Cybersecurity Risk Management",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf",
+      "pages": 48,
+      "words": 13270
+    },
+    {
+      "doc_id": "800-63b-4",
+      "title": "Digital Identity Guidelines: Authentication and Lifecycle Management",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf",
+      "pages": 129,
+      "words": 41224
+    },
+    {
+      "doc_id": "800-82r3",
+      "title": "Guide to Operational Technology (OT) Security",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf",
+      "pages": 316,
+      "words": 95037
+    },
+    {
+      "doc_id": "800-88r2",
+      "title": "Guidelines for Media Sanitization",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-88r2.pdf",
+      "pages": 48,
+      "words": 14944
+    },
+    {
+      "doc_id": "800-92",
+      "title": "Guide to Computer Security Log Management",
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-92.pdf",
+      "pages": 72,
+      "words": 26667
+    }
+  ],
+  "total_pages": 2712,
+  "total_words": 970631,
+  "chunks": 6939,
+  "terms": 23958,
+  "postings": 571251,
+  "avg_chunk_len": 119.4828,
+  "k1": 1.5,
+  "b": 0.75
+}

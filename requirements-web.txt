@@ -1,0 +1,5 @@
+# Runtime dependencies for the web demo only.
+# The demo loads a prebuilt index, so it needs neither pypdf nor the dense extras.
+fastapi>=0.110
+uvicorn>=0.29
+numpy>=1.24

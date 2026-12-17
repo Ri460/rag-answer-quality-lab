@@ -4,6 +4,20 @@ A small retrieval-augmented question answering pipeline over 25 public NIST docu
 
 The numbers below come from real runs of `src/raglab/cli.py eval`, and the failure section is what the runs actually showed.
 
+## Live demo
+
+One page: type a question, get the answer and the passages it was drawn from, each linking to the page of the PDF it came from. It is the same BM25 retriever and extractive answerer this repo measures, not a re-implementation.
+
+`render.yaml` deploys it as a single free Render web service with no settings to fill in and no API key. It loads a prebuilt index from `data/index/` (3.4 MB) instead of parsing the 51 MB of PDFs at boot, because a free instance is 0.1 CPU and 512 MB. `scripts/verify_demo.py` checks that the demo answers all 30 labelled questions exactly like the eval run below: same ranking, same sentences, same aggregate numbers.
+
+Run it locally:
+
+```bash
+pip install -r requirements-web.txt
+PYTHONPATH=src uvicorn raglab.demo:app --app-dir src --port 8000
+# http://localhost:8000
+```
+
 ## What is in the corpus
 
 25 official NIST Special Publications from [nvlpubs.nist.gov](https://nvlpubs.nist.gov/), 2712 pages, about 970,000 words. They are all cybersecurity guidance, which makes retrieval hard in a useful way: they cite each other constantly, so the same strings ("SP 800-53", "SP 800-160 Volume 1") appear in a dozen documents.
@@ -205,10 +219,15 @@ This is the part I would want to read if someone else wrote it.
 ```
 data/docs/            25 NIST PDFs, committed
 data/sources.csv      doc_id, title, url, file
+data/index/           prebuilt chunks and BM25 index that the demo loads
 eval/questions.jsonl  30 labelled questions with gold doc and must-have facts
 eval/results/         one JSON per run, every per-question row included
+web/index.html        the demo page, one file, no build step
+render.yaml           one free Render web service, no manual settings
 scripts/fetch_corpus.py   re-download the PDFs from sources.csv
 scripts/run_all.sh        run the five configurations
-src/raglab/           ingest, chunk, index, answer, evaluate, cli
+scripts/build_web_index.py  build data/index/ from the PDFs
+scripts/verify_demo.py      check the demo reproduces the eval run
+src/raglab/           ingest, chunk, index, answer, evaluate, compiled_index, demo, cli
 cache/                extracted text, chunks and embeddings (gitignored)
 ```

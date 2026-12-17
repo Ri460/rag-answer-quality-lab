@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAG Answer Quality Lab</title>
+<meta name="description" content="Retrieval-augmented question answering over 25 NIST publications, with the page every sentence came from.">
+<meta name="color-scheme" content="light dark">
+<style>
+  :root {
+    --paper: #f7f6f3;
+    --paper-2: #ffffff;
+    --card: #ffffff;
+    --ink: #14161a;
+    --ink-2: #3b414c;
+    --muted: #6a7280;
+    --faint: #9aa1ad;
+    --line: #e4e2dc;
+    --line-soft: #eeece7;
+    --accent: #2b4fa2;
+    --accent-deep: #1d3a7a;
+    --accent-soft: #eef2fb;
+    --btn-fg: #ffffff;
+    --good: #1f6b4a;
+    --shadow: 0 1px 2px rgba(20, 22, 26, .05), 0 12px 32px -24px rgba(20, 22, 26, .45);
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #0e1014;
+      --paper-2: #14171d;
+      --card: #161a21;
+      --ink: #f1f2f4;
+      --ink-2: #c3c8d1;
+      --muted: #99a1ae;
+      --faint: #6d7683;
+      --line: #262b34;
+      --line-soft: #1e232b;
+      --accent: #8facf0;
+      --accent-deep: #b8cbf5;
+      --accent-soft: #1a2233;
+      --btn-fg: #0e1014;
+      --good: #6fd3a2;
+      --shadow: none;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 16px/1.6 var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .container { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+  .reading { max-width: 780px; }
+
+  /* top bar */
+  .nav { border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 10; }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 58px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; letter-spacing: -0.01em; }
+  .brand-mark {
+    display: grid; place-items: center; width: 26px; height: 26px; border-radius: 7px;
+    background: var(--accent); color: var(--btn-fg); font: 600 12px/1 var(--mono); letter-spacing: 0;
+  }
+  .nav-links { display: flex; align-items: center; gap: 22px; font-size: 13.5px; color: var(--muted); }
+  .nav-links a { color: var(--muted); }
+  .nav-links a:hover { color: var(--accent); text-decoration: none; }
+  .nav-links a.gh { color: var(--ink-2); font-weight: 550; }
+
+  /* hero */
+  .hero {
+    padding: 64px 0 44px;
+    background:
+      radial-gradient(120% 90% at 50% -20%, color-mix(in srgb, var(--accent) 7%, transparent) 0%, transparent 65%);
+  }
+  .eyebrow {
+    font: 500 11.5px/1 var(--mono); letter-spacing: .13em; text-transform: uppercase;
+    color: var(--faint); margin: 0 0 18px;
+  }
+  h1 {
+    font: 400 clamp(34px, 5.2vw, 52px)/1.08 var(--serif);
+    letter-spacing: -0.022em; margin: 0 0 16px;
+  }
+  .sub { font-size: 17.5px; line-height: 1.6; color: var(--ink-2); margin: 0 0 30px; max-width: 58ch; }
+
+  form.search {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 7px 7px 7px 16px; max-width: 660px;
+    box-shadow: var(--shadow);
+    transition: border-color .15s, box-shadow .15s;
+  }
+  form.search:focus-within { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+  form.search svg { flex: 0 0 auto; color: var(--faint); }
+  input[type="text"] {
+    flex: 1 1 auto; min-width: 0; border: 0; background: none; color: var(--ink);
+    font: inherit; font-size: 16.5px; padding: 10px 4px;
+  }
+  input[type="text"]:focus { outline: none; }
+  input[type="text"]::placeholder { color: var(--faint); }
+  button.primary {
+    flex: 0 0 auto; font: inherit; font-size: 15px; font-weight: 600;
+    color: var(--btn-fg); background: var(--accent); border: 0; border-radius: 9px;
+    padding: 11px 20px; cursor: pointer;
+  }
+  button.primary:hover { background: var(--accent-deep); }
+  button.primary:disabled { opacity: .5; cursor: default; }
+
+  .examples { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; }
+  .chip {
+    font: inherit; font-size: 13px; color: var(--ink-2);
+    background: var(--paper-2); border: 1px solid var(--line); border-radius: 999px;
+    padding: 7px 13px; cursor: pointer; text-align: left; line-height: 1.35;
+  }
+  .chip:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* stats */
+  .stats {
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    padding: 18px 0; margin: 0 0 8px;
+  }
+  .stat { padding: 0 18px; border-left: 1px solid var(--line-soft); }
+  .stat:first-child { border-left: 0; padding-left: 0; }
+  .stat b { display: block; font-size: 21px; font-weight: 600; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+  .stat span { display: block; font: 500 10.5px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--faint); margin-top: 5px; }
+  .stat .bar { height: 3px; border-radius: 2px; background: var(--line); margin: 8px 0 2px; overflow: hidden; }
+  .stat .bar i { display: block; height: 100%; background: var(--accent); width: 0; }
+
+  /* status */
+  #status { min-height: 22px; margin: 18px 0 0; font-size: 14px; color: var(--muted); }
+  #status:empty { min-height: 0; margin: 0; }
+  #result:empty { display: none; }
+  #status.error { color: #b4453a; }
+  @media (prefers-color-scheme: dark) { #status.error { color: #ef8b80; } }
+
+  /* answer */
+  .answer-card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    padding: 26px 28px; margin: 4px 0 0; box-shadow: var(--shadow);
+  }
+  .card-head { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; }
+  .card-head .label { font: 600 10.5px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--faint); }
+  .pill {
+    font: 500 10.5px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase;
+    color: var(--accent); background: var(--accent-soft); border-radius: 5px; padding: 5px 7px;
+  }
+  .answer-text { font: 400 19.5px/1.62 var(--serif); color: var(--ink); letter-spacing: -0.003em; }
+  .answer-text sup { font-size: 11px; font-family: var(--sans); font-weight: 600; vertical-align: super; margin-left: 2px; }
+  .answer-text sup a { text-decoration: none; }
+  .answer-text .empty { color: var(--muted); font-size: 17px; }
+  .sources { margin: 18px 0 0; padding-top: 14px; border-top: 1px solid var(--line-soft); font-size: 13.5px; color: var(--muted); }
+  .sources .src-pill {
+    display: inline-block; margin: 0 6px 4px 0; padding: 3px 9px; border-radius: 6px;
+    background: var(--accent-soft); color: var(--accent); font: 500 12px/1.5 var(--mono);
+  }
+  .sources .src-pill:hover { text-decoration: none; filter: brightness(.96); }
+  .timing { margin: 12px 0 0; font: 400 11.5px/1.5 var(--mono); color: var(--faint); }
+
+  /* passages */
+  h2.section {
+    font: 600 11.5px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase;
+    color: var(--faint); margin: 38px 0 14px;
+  }
+  .passage {
+    display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 0 14px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 13px;
+    padding: 16px 18px; margin: 0 0 10px; scroll-margin-top: 74px;
+  }
+  .passage.cited { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); background: color-mix(in srgb, var(--accent-soft) 45%, var(--card)); }
+  .passage .rank {
+    font: 500 12px/1.9 var(--mono); color: var(--faint); text-align: right; font-variant-numeric: tabular-nums;
+  }
+  .passage-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .doc-title { font-size: 14px; font-weight: 600; letter-spacing: -0.005em; }
+  .doc-meta { font: 400 11.5px/1.5 var(--mono); color: var(--faint); margin-left: 8px; white-space: nowrap; }
+  .score { font: 500 11px/1 var(--mono); color: var(--muted); background: var(--paper); border: 1px solid var(--line-soft); border-radius: 5px; padding: 4px 6px; white-space: nowrap; }
+  .cited-tag { font: 500 10px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin-left: 8px; }
+  .passage p.text { margin: 9px 0 0; font-size: 14.5px; line-height: 1.62; color: var(--ink-2); }
+  .passage p.text.clamped { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+  .passage-foot { display: flex; gap: 18px; margin: 10px 0 0; font-size: 12.5px; }
+  .passage-foot button {
+    background: none; border: 0; padding: 0; font: inherit; font-size: 12.5px;
+    color: var(--muted); cursor: pointer;
+  }
+  .passage-foot button:hover { color: var(--accent); text-decoration: underline; }
+  .passage-foot a { font-size: 12.5px; }
+
+  /* method */
+  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 13px; padding: 18px 18px 16px; }
+  .step .num { font: 500 11px/1 var(--mono); color: var(--accent); letter-spacing: .1em; }
+  .step h3 { font-size: 14.5px; margin: 10px 0 6px; font-weight: 600; letter-spacing: -0.005em; }
+  .step p { margin: 0; font-size: 13.5px; line-height: 1.6; color: var(--muted); }
+
+  /* results table */
+  .section-note { margin: -4px 0 16px; font-size: 14px; color: var(--muted); max-width: 70ch; }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 13px; background: var(--card); }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  thead th {
+    text-align: right; font: 500 10.5px/1 var(--mono); letter-spacing: .09em; text-transform: uppercase;
+    color: var(--faint); padding: 13px 14px; border-bottom: 1px solid var(--line); white-space: nowrap;
+  }
+  thead th:first-child { text-align: left; }
+  tbody td { padding: 12px 14px; border-bottom: 1px solid var(--line-soft); text-align: right; font-variant-numeric: tabular-nums; color: var(--ink-2); white-space: nowrap; }
+  tbody td:first-child { text-align: left; color: var(--ink); font-weight: 500; }
+  tbody tr:last-child td { border-bottom: 0; }
+  tbody tr.served { background: color-mix(in srgb, var(--accent-soft) 55%, transparent); }
+  tbody tr.served td:first-child { color: var(--accent); }
+  .served-tag { font: 500 9.5px/1 var(--mono); letter-spacing: .07em; text-transform: uppercase; color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); border-radius: 4px; padding: 3px 5px; margin-left: 8px; vertical-align: 1px; }
+
+  footer { margin: 56px 0 0; border-top: 1px solid var(--line); padding: 26px 0 56px; font-size: 13px; color: var(--muted); }
+  footer p { margin: 0 0 8px; max-width: 78ch; }
+  footer .mono { font-family: var(--mono); font-size: 12px; color: var(--faint); }
+
+  @media (max-width: 720px) {
+    .hero { padding: 40px 0 30px; }
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 0; }
+    .stat { border-left: 0; padding: 0; }
+    .steps { grid-template-columns: 1fr; }
+    .nav-links { gap: 14px; }
+    .nav-links a:not(.gh) { display: none; }
+    .answer-card { padding: 20px; }
+    .answer-text { font-size: 18px; }
+    .passage { grid-template-columns: minmax(0, 1fr); }
+    .passage .rank { text-align: left; margin-bottom: 4px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="container nav-inner">
+    <div class="brand"><span class="brand-mark">R</span> RAG Answer Quality Lab</div>
+    <div class="nav-links">
+      <a href="#method">How it works</a>
+      <a href="#results">Results</a>
+      <a class="gh" href="https://github.com/Ri460/rag-answer-quality-lab">GitHub &#8599;</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <p class="eyebrow">Retrieval-augmented QA &middot; NIST SP 800 series</p>
+    <h1>Answers you can check.</h1>
+    <p class="sub">Ask about NIST cybersecurity guidance. The answer is copied out of the source documents, and every sentence points at the page it came from.</p>
+
+    <form class="search" id="ask" autocomplete="off" role="search">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+      </svg>
+      <input id="q" type="text" name="q" maxlength="300" placeholder="How many steps are in the risk assessment process?" aria-label="Your question about the NIST documents">
+      <button class="primary" id="go" type="submit">Ask</button>
+    </form>
+
+    <div class="examples" id="examples" aria-label="Example questions"></div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="stats" aria-label="Corpus and measured accuracy">
+    <div class="stat"><b id="s-docs">&mdash;</b><span>documents</span></div>
+    <div class="stat"><b id="s-pages">&mdash;</b><span>pages</span></div>
+    <div class="stat"><b id="s-chunks">&mdash;</b><span>chunks</span></div>
+    <div class="stat"><b id="s-hit1">&mdash;</b><div class="bar"><i id="b-hit1"></i></div><span>hit@1</span></div>
+    <div class="stat"><b id="s-hit5">&mdash;</b><div class="bar"><i id="b-hit5"></i></div><span>hit@5</span></div>
+  </section>
+
+  <p id="status" role="status" aria-live="polite"></p>
+  <div id="result" class="reading"></div>
+
+  <section id="method">
+    <h2 class="section">How it works</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="num">01 &middot; retrieve</div>
+        <h3>BM25 over 6,939 chunks</h3>
+        <p>The corpus is cut into overlapping 180-word windows and scored with Okapi BM25 on an inverted index written by hand. No search library, no embedding model.</p>
+      </div>
+      <div class="step">
+        <div class="num">02 &middot; select</div>
+        <h3>Three sentences, unchanged</h3>
+        <p>From the five retrieved passages, the sentences that overlap the question most are picked and copied out verbatim. Nothing is rewritten or paraphrased.</p>
+      </div>
+      <div class="step">
+        <div class="num">03 &middot; cite</div>
+        <h3>Document and page</h3>
+        <p>Every chunk remembers the page it starts and ends on, so each sentence can be traced back to the page in the original PDF. The link opens it there.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="results">
+    <h2 class="section">Measured, not estimated</h2>
+    <p class="section-note">Five configurations, run end to end over 30 labelled questions covering all 25 documents. The row highlighted below is the one serving this page. Dense and hybrid need a sentence-transformer, which does not fit a free instance.</p>
+    <div class="table-wrap">
+      <table id="runs">
+        <thead>
+          <tr><th>Run</th><th>Chunks</th><th>hit@1</th><th>hit@5</th><th>MRR</th><th>Faithful</th><th>Key facts</th></tr>
+        </thead>
+        <tbody id="runs-body"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p>Corpus: 25 NIST Special Publications, 2,712 pages, 970,631 words. Retrieval and answering run on CPU with no model download, no API key and no paid service. An LLM answerer is wired up behind an environment variable but is not what this demo uses.</p>
+    <p class="mono" id="build-note">hit@1 and hit@5 are measured on the labelled set in eval/results, not estimated. The failure write-up is in the README.</p>
+  </div>
+</footer>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const result = $("result");
+const statusLine = $("status");
+const goButton = $("go");
+
+const pct = (v) => (v === undefined || v === null) ? "\u2014" : Math.round(v * 100) + "%";
+const num = (v) => (v === undefined || v === null) ? "\u2014" : v.toLocaleString("en-US");
+const fixed = (v, n) => (v === undefined || v === null) ? "\u2014" : Number(v).toFixed(n);
+const docLabel = (id) => (id || "").replace(/^(\d+)-(\d+)/, "SP $1-$2");
+const pageLabel = (a, b) => a === b ? "p." + a : "p." + a + "\u2013" + b;
+
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+function setStatus(text, isError) {
+  statusLine.textContent = text || "";
+  statusLine.className = isError ? "error" : "";
+}
+
+async function loadMeta() {
+  try {
+    const res = await fetch("/api/meta");
+    if (!res.ok) throw new Error("meta");
+    const meta = await res.json();
+
+    $("s-docs").textContent = num(meta.corpus.documents);
+    $("s-pages").textContent = num(meta.corpus.pages);
+    $("s-chunks").textContent = num(meta.corpus.chunks);
+
+    const served = (meta.runs || []).find((r) => r.served);
+    if (served) {
+      $("s-hit1").textContent = pct(served["hit@1"]);
+      $("s-hit5").textContent = pct(served["hit@5"]);
+      $("b-hit1").style.width = Math.round(served["hit@1"] * 100) + "%";
+      $("b-hit5").style.width = Math.round(served["hit@5"] * 100) + "%";
+    }
+
+    const body = $("runs-body");
+    body.innerHTML = "";
+    (meta.runs || []).forEach((run) => {
+      const tr = el("tr", run.served ? "served" : "");
+      const name = el("td", null, run.label);
+      if (run.served) name.appendChild(el("span", "served-tag", "served here"));
+      tr.appendChild(name);
+      tr.appendChild(el("td", null, num(run.chunks)));
+      tr.appendChild(el("td", null, pct(run["hit@1"])));
+      tr.appendChild(el("td", null, pct(run["hit@5"])));
+      tr.appendChild(el("td", null, fixed(run.mrr, 3)));
+      tr.appendChild(el("td", null, fixed(run.faithfulness, 2)));
+      tr.appendChild(el("td", null, fixed(run.key_fact_recall, 2)));
+      body.appendChild(tr);
+    });
+
+    const chips = $("examples");
+    chips.innerHTML = "";
+    (meta.examples || []).forEach((question) => {
+      const chip = el("button", "chip", question);
+      chip.type = "button";
+      chip.addEventListener("click", () => { $("q").value = question; submit(); });
+      chips.appendChild(chip);
+    });
+    return meta;
+  } catch (err) {
+    setStatus("Could not load the index metadata. Reload in a moment.", true);
+  }
+}
+
+// Mirrors split_sentences() in src/raglab/textutil.py closely enough to line
+// sentences up with their citations. Only used when the counts agree.
+function splitSentences(text) {
+  return text.split(/(?<=[.!?])\s+(?=["'(\[]?[A-Z0-9])/)
+    .map((s) => s.trim())
+    .filter((s) => s.split(/\s+/).length >= 4);
+}
+
+function renderAnswer(data) {
+  const card = el("section", "answer-card");
+
+  const head = el("div", "card-head");
+  head.appendChild(el("span", "label", "Answer"));
+  head.appendChild(el("span", "pill", data.answer.backend === "llm" ? "llm" : "extractive"));
+  card.appendChild(head);
+
+  const body = el("div", "answer-text");
+  const citations = data.citations || [];
+  const sentences = splitSentences(data.answer.text || "");
+
+  const passageIndex = (citation) => data.passages.findIndex(
+    (p) => p.doc_id === citation.doc_id && p.page_start === citation.page_start
+  );
+
+  if (!data.answer.text) {
+    body.appendChild(el("span", "empty",
+      "No sentence in the retrieved passages overlapped the question closely enough to quote. The passages below are still what retrieval found, which is itself the interesting part."));
+  } else if (sentences.length === citations.length && sentences.length > 0) {
+    sentences.forEach((sentence, i) => {
+      body.appendChild(document.createTextNode(sentence));
+      const sup = el("sup");
+      const link = el("a", null, String(i + 1));
+      const index = passageIndex(citations[i]);
+      link.href = index >= 0 ? "#passage-" + index : "#passages";
+      sup.appendChild(link);
+      body.appendChild(sup);
+      body.appendChild(document.createTextNode(" "));
+    });
+  } else {
+    body.textContent = data.answer.text;
+  }
+  card.appendChild(body);
+
+  if (citations.length) {
+    const sources = el("p", "sources");
+    sources.appendChild(document.createTextNode("Drawn from "));
+    const seen = new Set();
+    citations.filter((c) => {
+      const key = c.doc_id + ":" + c.page_start;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    }).forEach((c) => {
+      const index = passageIndex(c);
+      const pill = el("a", "src-pill", docLabel(c.doc_id) + " " + pageLabel(c.page_start, c.page_end));
+      pill.href = index >= 0 ? "#passage-" + index : "#passages";
+      sources.appendChild(pill);
+    });
+    card.appendChild(sources);
+  }
+
+  const timing = data.timing_ms || {};
+  const served = data.answer.backend === "llm" ? "retrieval" : "retrieval and answering";
+  card.appendChild(el("p", "timing",
+    (timing.retrieve !== undefined ? timing.retrieve + " ms " + served + " \u00b7 " + timing.total + " ms total \u00b7 no API call" : "")));
+  return card;
+}
+
+function renderPassages(data) {
+  const fragment = document.createDocumentFragment();
+  const heading = el("h2", "section", "Retrieved passages");
+  heading.id = "passages";
+  fragment.appendChild(heading);
+
+  data.passages.forEach((passage, i) => {
+    const card = el("article", "passage" + (passage.cited ? " cited" : ""));
+    card.id = "passage-" + i;
+    card.appendChild(el("div", "rank", String(i + 1)));
+
+    const inner = el("div");
+    const head = el("div", "passage-head");
+    const titleWrap = el("div");
+    const title = el("span", "doc-title", passage.title);
+    titleWrap.appendChild(title);
+    titleWrap.appendChild(el("span", "doc-meta",
+      docLabel(passage.doc_id) + " \u00b7 " + pageLabel(passage.page_start, passage.page_end)));
+    if (passage.cited) titleWrap.appendChild(el("span", "cited-tag", "cited"));
+    head.appendChild(titleWrap);
+    head.appendChild(el("span", "score", "score " + passage.score.toFixed(2)));
+    inner.appendChild(head);
+
+    const text = el("p", "text clamped", passage.text);
+    inner.appendChild(text);
+
+    const foot = el("div", "passage-foot");
+    const toggle = el("button", null, "Show full passage");
+    toggle.type = "button";
+    toggle.addEventListener("click", () => {
+      const clamped = text.classList.toggle("clamped");
+      toggle.textContent = clamped ? "Show full passage" : "Show less";
+    });
+    foot.appendChild(toggle);
+    if (passage.url) {
+      const link = el("a", null, "Open the PDF at page " + passage.page_start + " \u2197");
+      link.href = passage.url + "#page=" + passage.page_start;
+      link.target = "_blank";
+      link.rel = "noopener";
+      foot.appendChild(link);
+    }
+    inner.appendChild(foot);
+    card.appendChild(inner);
+    fragment.appendChild(card);
+  });
+  return fragment;
+}
+
+function render(data) {
+  result.innerHTML = "";
+  result.appendChild(renderAnswer(data));
+  result.appendChild(renderPassages(data));
+  setStatus("");
+}
+
+async function ask(question) {
+  goButton.disabled = true;
+  setStatus("Retrieving and answering\u2026");
+  try {
+    const res = await fetch("/api/ask", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question: question })
+    });
+    if (res.status === 503) {
+      setStatus("The index is still loading on this instance. Give it a few seconds and ask again.", true);
+      return;
+    }
+    if (res.status === 429) {
+      const body = await res.json().catch(() => ({}));
+      setStatus(body.detail || "Rate limit reached. Try again shortly.", true);
+      return;
+    }
+    if (!res.ok) {
+      const body = await res.json().catch(() => ({}));
+      setStatus(body.detail || "Something went wrong on the server.", true);
+      return;
+    }
+    render(await res.json());
+  } catch (err) {
+    setStatus("Could not reach the server. Check your connection and try again.", true);
+  } finally {
+    goButton.disabled = false;
+  }
+}
+
+function submit() {
+  const question = $("q").value.trim();
+  if (!question) { $("q").focus(); return; }
+  const url = new URL(window.location.href);
+  url.searchParams.set("q", question);
+  window.history.replaceState({}, "", url);
+  ask(question);
+}
+
+$("ask").addEventListener("submit", (event) => {
+  event.preventDefault();
+  submit();
+});
+
+loadMeta().then(() => {
+  const initial = new URL(window.location.href).searchParams.get("q");
+  if (initial) {
+    $("q").value = initial;
+    submit();
+  }
+});
+</script>
+</body>
+</html>

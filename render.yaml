@@ -1,0 +1,25 @@
+# Render Blueprint. One web service, free plan, no secrets and no paid keys.
+#
+# Deploy from the Render dashboard: New > Blueprint, pick this repo, apply.
+# Everything the service needs is below, so there is nothing to fill in by hand.
+services:
+  - type: web
+    name: rag-answer-quality-lab
+    runtime: python
+    plan: free
+    region: singapore
+    branch: main
+    buildCommand: pip install -r requirements-web.txt
+    startCommand: uvicorn raglab.demo:app --app-dir src --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    autoDeployTrigger: commit
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: PYTHONUNBUFFERED
+        value: "1"
+      # extractive keeps the demo on the free path with no model and no API key.
+      # Set this to llm, plus the three RAGLAB_LLM_* variables, to answer with a
+      # hosted chat model instead. The retrieval half does not change.
+      - key: RAGLAB_ANSWERER
+        value: extractive
