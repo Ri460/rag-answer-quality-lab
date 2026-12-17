@@ -6,6 +6,8 @@ The numbers below come from real runs of `src/raglab/cli.py eval`, and the failu
 
 ## Live demo
 
+**https://rag-answer-quality-lab.onrender.com**
+
 One page: type a question, get the answer and the passages it was drawn from, each linking to the page of the PDF it came from. It is the same BM25 retriever and extractive answerer this repo measures, not a re-implementation.
 
 `render.yaml` deploys it as a single free Render web service with no settings to fill in and no API key. It loads a prebuilt index from `data/index/` (3.4 MB) instead of parsing the 51 MB of PDFs at boot, because a free instance is 0.1 CPU and 512 MB. `scripts/verify_demo.py` checks that the demo answers all 30 labelled questions exactly like the eval run below: same ranking, same sentences, same aggregate numbers.
