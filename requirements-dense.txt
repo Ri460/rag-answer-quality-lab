@@ -1,0 +1,4 @@
+# Optional. Only the dense and hybrid retrievers need these.
+# BM25 retrieval and the whole eval run without them.
+-r requirements.txt
+sentence-transformers>=3.0

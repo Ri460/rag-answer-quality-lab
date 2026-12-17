@@ -1,0 +1,1724 @@
+{
+  "config": {
+    "retriever": "bm25",
+    "chunk_words": 180,
+    "overlap_words": 40,
+    "k": 5,
+    "answerer": "extractive",
+    "chunks": 6939,
+    "documents": 25
+  },
+  "aggregate": {
+    "questions": 30,
+    "hit@1": 0.767,
+    "hit@3": 0.867,
+    "hit@5": 0.867,
+    "hit@10": 0.867,
+    "mrr": 0.811,
+    "faithfulness": 0.95,
+    "mean_support": 0.955,
+    "key_fact_recall": 0.744,
+    "token_f1": 0.099,
+    "answers_empty": 0
+  },
+  "scorer_calibration": 0.022,
+  "rows": [
+    {
+      "id": "q01",
+      "question": "How long must a password be if it is the only authentication factor, according to SP 800-63B-4?",
+      "gold_doc": "800-63b-4",
+      "gold_answer": "At least 15 characters.",
+      "retrieved_docs": [
+        "800-171r3",
+        "800-53r5",
+        "800-63b-4"
+      ],
+      "answer": "However, organizations may choose to establish certain rules for password generation (e.g., minimum character length for long passwords) under certain circumstances and can enforce this requirement in IA-5(1)(h). Authentication at AAL3 is based on the proof of possession of a key through the use of a cryptographic protocol along with either an activation factor or a password. A reference to the password hashing scheme used, including the cost factor, SHOULD be stored for each password to allow migration to new algorithms and work factors.",
+      "citations": [
+        {
+          "doc_id": "800-53r5",
+          "page_start": 166,
+          "page_end": 166
+        },
+        {
+          "doc_id": "800-63b-4",
+          "page_start": 19,
+          "page_end": 19
+        },
+        {
+          "doc_id": "800-63b-4",
+          "page_start": 27,
+          "page_end": 28
+        }
+      ],
+      "hit@1": 0,
+      "hit@3": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "first_gold_rank": 3,
+      "mrr": 0.3333333333333333,
+      "faithfulness": 1.0,
+      "mean_support": 1.0,
+      "sentence_support": [
+        {
+          "sentence": "However, organizations may choose to establish certain rules for password generation (e.g., minimum character length for long passwords) under certain circumstances and can enforce this requirement in IA-5(1)(h).",
+          "support": 1.0
+        },
+        {
+          "sentence": "Authentication at AAL3 is based on the proof of possession of a key through the use of a cryptographic protocol along with either an activation factor or a password.",
+          "support": 1.0
+        },
+        {
+          "sentence": "A reference to the password hashing scheme used, including the cost factor, SHOULD be stored for each password to allow migration to new algorithms and work factors.",
+          "support": 1.0
+        }
+      ],
+      "key_facts_expected": [
+        "15"
+      ],
+      "key_facts_found": [],
+      "key_fact_recall": 0.0,
+      "token_f1": 0.0
+    },
+    {
+      "id": "q02",
+      "question": "What maximum password length should verifiers permit, per SP 800-63B-4?",
+      "gold_doc": "800-63b-4",
+      "gold_answer": "At least 64 characters.",
+      "retrieved_docs": [
+        "800-63b-4"
+      ],
+      "answer": "Verifiers and CSPs SHOULD permit a maximum password length of at least 64 characters. Verifiers MAY make limited allowances for mistyping (e.g., removing leading and trailing whitespace characters before verification, allowing the verification of passwords with differing cases for the leading character) if the password remains at least the required minimum length after such processing and the complexity of the resulting password is not significantly reduced. Verifiers SHOULD permit claimants to use the \u201cpaste\u201d function when entering a password to facilitate password manager use when password autofill APIs are unavailable.",
+      "citations": [
+        {
+          "doc_id": "800-63b-4",
+          "page_start": 25,
+          "page_end": 25
+        },
+        {
+          "doc_id": "800-63b-4",
+          "page_start": 27,
+          "page_end": 27
+        },
+        {
+          "doc_id": "800-63b-4",
+          "page_start": 26,
+          "page_end": 27
+        }
+      ],
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "first_gold_rank": 1,
+      "mrr": 1.0,
+      "faithfulness": 1.0,
+      "mean_support": 1.0,
+      "sentence_support": [
+        {
+          "sentence": "Verifiers and CSPs SHOULD permit a maximum password length of at least 64 characters.",
+          "support": 1.0
+        },
+        {
+          "sentence": "Verifiers MAY make limited allowances for mistyping (e.g., removing leading and trailing whitespace characters before verification, allowing the verification of passwords with differing cases for the leading character) if the password remains at least the required minimum length after such processing and the complexity of the resulting password is not significantly reduced.",
+          "support": 1.0
+        },
+        {
+          "sentence": "Verifiers SHOULD permit claimants to use the \u201cpaste\u201d function when entering a password to facilitate password manager use when password autofill APIs are unavailable.",
+          "support": 1.0
+        }
+      ],
+      "key_facts_expected": [
+        "64"
+      ],
+      "key_facts_found": [
+        "64"
+      ],
+      "key_fact_recall": 1.0,
+      "token_f1": 0.098
+    },
+    {
+      "id": "q03",
+      "question": "What mechanism must a verifier implement to limit consecutive failed authentication attempts?",
+      "gold_doc": "800-63b-4",
+      "gold_answer": "A rate-limiting mechanism that effectively limits consecutive failed attempts.",
+      "retrieved_docs": [
+        "800-63b-4"
+      ],
+      "answer": "The authenticator or verifier SHALL implement a retry-limiting mechanism that limits the number of consecutive failed activation attempts using the authenticator to no more than 10. If the authentication secret is less than 64 bits long, the verifier SHALL implement a rate-limiting mechanism that effectively limits the total number of consecutive failed authentication attempts that can be made on the subscriber account as described in Sec. The verifier SHALL implement a rate-limiting mechanism that effectively limits the number of consecutive failed authentication attempts that can be",
+      "citations": [
+        {
+          "doc_id": "800-63b-4",
+          "page_start": 49,
+          "page_end": 50
+        },
+        {
+          "doc_id": "800-63b-4",
+          "page_start": 33,
+          "page_end": 33
+        },
+        {
+          "doc_id": "800-63b-4",
+          "page_start": 37,
+          "page_end": 37
+        }
+      ],
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "first_gold_rank": 1,
+      "mrr": 1.0,
+      "faithfulness": 1.0,
+      "mean_support": 1.0,
+      "sentence_support": [
+        {
+          "sentence": "The authenticator or verifier SHALL implement a retry-limiting mechanism that limits the number of consecutive failed activation attempts using the authenticator to no more than 10.",
+          "support": 1.0
+        },
+        {
+          "sentence": "If the authentication secret is less than 64 bits long, the verifier SHALL implement a rate-limiting mechanism that effectively limits the total number of consecutive failed authentication attempts that can be made on the subscriber account as described in Sec.",
+          "support": 1.0
+        },
+        {
+          "sentence": "The verifier SHALL implement a rate-limiting mechanism that effectively limits the number of consecutive failed authentication attempts that can be",
+          "support": 1.0
+        }
+      ],
+      "key_facts_expected": [
+        "rate-limiting"
+      ],
+      "key_facts_found": [
+        "rate-limiting"
+      ],
+      "key_fact_recall": 1.0,
+      "token_f1": 0.255
+    },
+    {
+      "id": "q04",
+      "question": "How many steps does the Risk Management Framework have, and how are they divided?",
+      "gold_doc": "800-37r2",
+      "gold_answer": "Seven steps: one preparatory step plus six main steps.",
+      "retrieved_docs": [
+        "800-37r2",
+        "800-30r1",
+        "800-82r3"
+      ],
+      "answer": "FIGURE 2: RISK MANAGEMENT FRAMEWORK While the RMF steps are listed in sequential order above and in Chapter Three, the steps following the Prepare step can be carried out in a nonsequential order. 2.2 RISK MANAGEMENT FRAMEWORK STEPS AND STRUCTURE There are seven steps in the RMF; a preparatory step to ensure that organizations are ready to execute the process and six main steps. Risk Management Framework steps 4.3.1.",
+      "citations": [
+        {
+          "doc_id": "800-37r2",
+          "page_start": 28,
+          "page_end": 29
+        },
+        {
+          "doc_id": "800-37r2",
+          "page_start": 27,
+          "page_end": 27
+        },
+        {
+          "doc_id": "800-82r3",
+          "page_start": 72,
+          "page_end": 73
+        }
+      ],
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "first_gold_rank": 1,
+      "mrr": 1.0,
+      "faithfulness": 1.0,
+      "mean_support": 1.0,
+      "sentence_support": [
+        {
+          "sentence": "FIGURE 2: RISK MANAGEMENT FRAMEWORK While the RMF steps are listed in sequential order above and in Chapter Three, the steps following the Prepare step can be carried out in a nonsequential order.",
+          "support": 1.0
+        },
+        {
+          "sentence": "2.2 RISK MANAGEMENT FRAMEWORK STEPS AND STRUCTURE There are seven steps in the RMF; a preparatory step to ensure that organizations are ready to execute the process and six main steps.",
+          "support": 1.0
+        },
+        {
+          "sentence": "Risk Management Framework steps 4.3.1.",
+          "support": 1.0
+        }
+      ],
+      "key_facts_expected": [
+        "seven",
+        "six"
+      ],
+      "key_facts_found": [
+        "seven",
+        "six"
+      ],
+      "key_fact_recall": 1.0,
+      "token_f1": 0.264
+    },
+    {
+      "id": "q05",
+      "question": "How many steps make up the risk assessment process?",
+      "gold_doc": "800-30r1",
+      "gold_answer": "Four steps.",
+      "retrieved_docs": [
+        "800-30r1",
+        "800-115",
+        "800-37r2",
+        "800-137"
+      ],
+      "answer": "Figure 1 illustrates the four steps in the risk management process\u2014including the risk assessment step and the information and communications flows necessary to make the process work effectively.13 FIGURE 1: RISK ASSESSMENT WITHIN THE RISK MANAGEMENT PROCESS The first component of risk management addresses how organizations frame risk or establish a risk context\u2014that is, describing the environment in which risk-based decisions are made. assessment is a key component of a holistic, organization-wide risk management process as defined in NIST Special Publication 800-39, Managing Information Security Risk: Organization, Mission, and Information System View. Figure 5 illustrates the basic steps in the risk assessment process and highlights the specific tasks for conducting the assessment.",
+      "citations": [
+        {
+          "doc_id": "800-30r1",
+          "page_start": 13,
+          "page_end": 13
+        },
+        {
+          "doc_id": "800-30r1",
+          "page_start": 13,
+          "page_end": 13
+        },
+        {
+          "doc_id": "800-30r1",
+          "page_start": 32,
+          "page_end": 32
+        }
+      ],
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "first_gold_rank": 1,
+      "mrr": 1.0,
+      "faithfulness": 1.0,
+      "mean_support": 0.841,
+      "sentence_support": [
+        {
+          "sentence": "Figure 1 illustrates the four steps in the risk management process\u2014including the risk assessment step and the information and communications flows necessary to make the process work effectively.13 FIGURE 1: RISK ASSESSMENT WITHIN THE RISK MANAGEMENT PROCESS The first component of risk management addresses how organizations frame risk or establish a risk context\u2014that is, describing the environment in which risk-based decisions are made. assessment is a key component of a holistic, organization-wide risk management process as defined in NIST Special Publication 800-39, Managing Information Security Risk: Organization, Mission, and Information System View.",
+          "support": 0.682
+        },
+        {
+          "sentence": "Figure 5 illustrates the basic steps in the risk assessment process and highlights the specific tasks for conducting the assessment.",
+          "support": 1.0
+        }
+      ],
+      "key_facts_expected": [
+        "four"
+      ],
+      "key_facts_found": [
+        "four"
+      ],
+      "key_fact_recall": 1.0,
+      "token_f1": 0.05
+    },
+    {
+      "id": "q06",
+      "question": "How many control families are in SP 800-53 Rev 5?",
+      "gold_doc": "800-53r5",
+      "gold_answer": "20 control families.",
+      "retrieved_docs": [
+        "800-82r3"
+      ],
+      "answer": "5 [SP800-53r5] control families. 5 security controls \u2022 An OT overlay for NIST SP 800-53, Rev. 5, Assessing Security and Privacy Controls in Information Systems and Organizations \u2022 NIST SP 800-53B, Control Baselines for Information Systems and Organizations \u2022 NIST SP 800-70, Rev.",
+      "citations": [
+        {
+          "doc_id": "800-82r3",
+          "page_start": 61,
+          "page_end": 61
+        },
+        {
+          "doc_id": "800-82r3",
+          "page_start": 315,
+          "page_end": 316
+        },
+        {
+          "doc_id": "800-82r3",
+          "page_start": 209,
+          "page_end": 210
+        }
+      ],
+      "hit@1": 0,
+      "hit@3": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "first_gold_rank": null,
+      "mrr": 0.0,
+      "faithfulness": 1.0,
+      "mean_support": 1.0,
+      "sentence_support": [
+        {
+          "sentence": "5 [SP800-53r5] control families.",
+          "support": 1.0
+        },
+        {
+          "sentence": "5 security controls \u2022 An OT overlay for NIST SP 800-53, Rev.",
+          "support": 1.0
+        },
+        {
+          "sentence": "5, Assessing Security and Privacy Controls in Information Systems and Organizations \u2022 NIST SP 800-53B, Control Baselines for Information Systems and Organizations \u2022 NIST SP 800-70, Rev.",
+          "support": 1.0
+        }
+      ],
+      "key_facts_expected": [
+        "20"
+      ],
+      "key_facts_found": [],
+      "key_fact_recall": 0.0,
+      "token_f1": 0.111
+    },
+    {
+      "id": "q07",
+      "question": "How many phases does penetration testing have, per SP 800-115?",
+      "gold_doc": "800-115",
+      "gold_answer": "Four phases.",
+      "retrieved_docs": [
+        "800-115",
+        "800-53r5",
+        "800-190"
+      ],
+      "answer": "There are many acceptable ways of grouping the actions involved in performing penetration testing. 18 This is an example of how the penetration process can be divided into phases. 5.2.1 Penetration Testing Phases Figure 5-1 represents the four phases of penetration testing.18 In the planning phase, rules are identified, management approval is finalized and documented, and testing goals are set.",
+      "citations": [
+        {
+          "doc_id": "800-115",
+          "page_start": 36,
+          "page_end": 37
+        },
+        {
+          "doc_id": "800-115",
+          "page_start": 36,
+          "page_end": 37
+        },
+        {
+          "doc_id": "800-115",
+          "page_start": 36,
+          "page_end": 36
+        }
+      ],
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "first_gold_rank": 1,
+      "mrr": 1.0,
+      "faithfulness": 1.0,
+      "mean_support": 1.0,
+      "sentence_support": [
+        {
+          "sentence": "There are many acceptable ways of grouping the actions involved in performing penetration testing.",
+          "support": 1.0
+        },
+        {
+          "sentence": "18 This is an example of how the penetration process can be divided into phases.",
+          "support": 1.0
+        },
+        {
+          "sentence": "5.2.1 Penetration Testing Phases Figure 5-1 represents the four phases of penetration testing.18 In the planning phase, rules are identified, management approval is finalized and documented, and testing goals are set.",
+          "support": 1.0
+        }
+      ],
+      "key_facts_expected": [
+        "four"
+      ],
+      "key_facts_found": [
+        "four"
+      ],
+      "key_fact_recall": 1.0,
+      "token_f1": 0.103
+    },
+    {
+      "id": "q08",
+      "question": "What are the three tiers of the ISCM approach in SP 800-137?",
+      "gold_doc": "800-137",
+      "gold_answer": "Tier 1 organization, Tier 2 mission and business processes, Tier 3 information systems.",
+      "retrieved_docs": [
+        "800-137",
+        "800-82r3"
+      ],
+      "answer": "The concepts presented in NIST SP 800-39 and NIST SP 800-37 are expanded upon in order to provide guidelines sufficient for developing an ISCM strategy and implementing an ISCM program. The tiered approach herein mirrors that described in NIST SP 800-37 and NIST SP 800-39 where Tier 1 is organization, Tier 2 is mission/business processes, and Tier 3 is information systems. 1, Guidelines for Managing the Security of Mobile Devices in the Enterprise \u2022 NIST SP 800-125, Guide to Security for Full Virtualization Technologies \u2022 NIST SP 800-137, Information Security Continuous Monitoring (ISCM) for Federal Information Systems and Organizations \u2022 NIST SP 800-137A, Assessing Information Security Continuous Monitoring (ISCM) Programs: Developing an ISCM Program Assessment \u2022 NIST SP 800-150, Guide to Cyber Threat Information Sharing \u2022 NIST SP 800-160 Vol.",
+      "citations": [
+        {
+          "doc_id": "800-137",
+          "page_start": 10,
+          "page_end": 10
+        },
+        {
+          "doc_id": "800-137",
+          "page_start": 10,
+          "page_end": 10
+        },
+        {
+          "doc_id": "800-82r3",
+          "page_start": 210,
+          "page_end": 210
+        }
+      ],
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "first_gold_rank": 1,
+      "mrr": 1.0,
+      "faithfulness": 1.0,
+      "mean_support": 1.0,
+      "sentence_support": [
+        {
+          "sentence": "The concepts presented in NIST SP 800-39 and NIST SP 800-37 are expanded upon in order to provide guidelines sufficient for developing an ISCM strategy and implementing an ISCM program.",
+          "support": 1.0
+        },
+        {
+          "sentence": "The tiered approach herein mirrors that described in NIST SP 800-37 and NIST SP 800-39 where Tier 1 is organization, Tier 2 is mission/business processes, and Tier 3 is information systems.",
+          "support": 1.0
+        },
+        {
+          "sentence": "1, Guidelines for Managing the Security of Mobile Devices in the Enterprise \u2022 NIST SP 800-125, Guide to Security for Full Virtualization Technologies \u2022 NIST SP 800-137, Information Security Continuous Monitoring (ISCM) for Federal Information Systems and Organizations \u2022 NIST SP 800-137A, Assessing Information Security Continuous Monitoring (ISCM) Programs: Developing an ISCM Program Assessment \u2022 NIST SP 800-150, Guide to Cyber Threat Information Sharing \u2022 NIST SP 800-160 Vol.",
+          "support": 1.0
+        }
+      ],
+      "key_facts_expected": [
+        "organization",
+        "mission",
+        "information systems"
+      ],
+      "key_facts_found": [
+        "organization",
+        "mission",
+        "information systems"
+      ],
+      "key_fact_recall": 1.0,
+      "token_f1": 0.189
+    },
+    {
+      "id": "q09",
+      "question": "How many Functions does the Cybersecurity Framework have, and how many matter for incident response?",
+      "gold_doc": "800-61r3",
+      "gold_answer": "Six Functions, and all six have roles in incident response.",
+      "retrieved_docs": [
+        "800-61r3"
+      ],
+      "answer": "The appropriate incident response life cycle framework or model for an organization depends on many factors; for example, larger and more technology-dependent organizations are likely to benefit more from using a framework or model emphasizing continuous improvement than other organizations would. Regardless of the incident response life cycle framework or model used, every organization should take incident response into consideration throughout their cybersecurity risk management activities. Many individuals, teams, and third parties hold a wide variety of roles and responsibilities across all of the Functions that support an organization\u2019s incident response.",
+      "citations": [
+        {
+          "doc_id": "800-61r3",
+          "page_start": 14,
+          "page_end": 15
+        },
+        {
+          "doc_id": "800-61r3",
+          "page_start": 14,
+          "page_end": 15
+        },
+        {
+          "doc_id": "800-61r3",
+          "page_start": 9,
+          "page_end": 9
+        }
+      ],
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "first_gold_rank": 1,
+      "mrr": 1.0,
+      "faithfulness": 1.0,
+      "mean_support": 1.0,
+      "sentence_support": [
+        {
+          "sentence": "The appropriate incident response life cycle framework or model for an organization depends on many factors; for example, larger and more technology-dependent organizations are likely to benefit more from using a framework or model emphasizing continuous improvement than other organizations would.",
+          "support": 1.0
+        },
+        {
+          "sentence": "Regardless of the incident response life cycle framework or model used, every organization should take incident response into consideration throughout their cybersecurity risk management activities.",
+          "support": 1.0
+        },
+        {
+          "sentence": "Many individuals, teams, and third parties hold a wide variety of roles and responsibilities across all of the Functions that support an organization\u2019s incident response.",
+          "support": 1.0
+        }
+      ],
+      "key_facts_expected": [
+        "six"
+      ],
+      "key_facts_found": [],
+      "key_fact_recall": 0.0,
+      "token_f1": 0.147
+    },
+    {
+      "id": "q10",
+      "question": "Below what security strength are hash functions no longer approved for protecting federal information?",
+      "gold_doc": "800-57pt1r5",
+      "gold_answer": "Less than 112 bits of security strength.",
+      "retrieved_docs": [
+        "800-57pt1r5"
+      ],
+      "answer": "for the FFC, IFC, and ECC algorithms may also be calculated using a formula in IG 7.5.69 Also, note that algorithm/key-size combinations that have been estimated at a maximum security strength of less than 112 bits (i.e., at \u2264 80, as shown in orange above) are no longer approved for applying cryptographic protection on federal government information (e.g., encrypting data or generating a digital signature). Security Strength Digital Signatures and Other Applications Requiring Collision Resistance HMAC,70 KMAC,71 Key Derivation Functions,72 Random Bit Generation73 \u2264 80 SHA-174 112 SHA-224, SHA-512/224, SHA3-224 128 SHA-256, SHA-512/256, SHA3-256 SHA-1, KMAC128 192 SHA-384, SHA3-384 SHA-224, SHA-512/224, SHA3-224 \u2265 256 SHA-512, SHA3-512 SHA-256, SHA-512/256, SHA-384, SHA-512, SHA3-256, SHA3-384, SHA3-512, KMAC256 Note that hash functions and applications providing less than 112 bits of security strength (i.e., \u2264 80, as shown in orange above) are no longer approved for applying cryptographic protection for federal government information (e.g., generating a digital signature). Table 3 lists the approved hash functions specified in FIPS 186 and FIPS 202 with the smallest output block length that can be used to provide each identified security strength for various hashfunction applications: digital signatures, HMAC, KMAC, key derivation, and random bit generation.",
+      "citations": [
+        {
+          "doc_id": "800-57pt1r5",
+          "page_start": 68,
+          "page_end": 68
+        },
+        {
+          "doc_id": "800-57pt1r5",
+          "page_start": 69,
+          "page_end": 70
+        },
+        {
+          "doc_id": "800-57pt1r5",
+          "page_start": 69,
+          "page_end": 69
+        }
+      ],
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "first_gold_rank": 1,
+      "mrr": 1.0,
+      "faithfulness": 1.0,
+      "mean_support": 1.0,
+      "sentence_support": [
+        {
+          "sentence": "for the FFC, IFC, and ECC algorithms may also be calculated using a formula in IG 7.5.69 Also, note that algorithm/key-size combinations that have been estimated at a maximum security strength of less than 112 bits (i.e., at \u2264 80, as shown in orange above) are no longer approved for applying cryptographic protection on federal government information (e.g., encrypting data or generating a digital signature).",
+          "support": 1.0
+        },
+        {
+          "sentence": "Security Strength Digital Signatures and Other Applications Requiring Collision Resistance HMAC,70 KMAC,71 Key Derivation Functions,72 Random Bit Generation73 \u2264 80 SHA-174 112 SHA-224, SHA-512/224, SHA3-224 128 SHA-256, SHA-512/256, SHA3-256 SHA-1, KMAC128 192 SHA-384, SHA3-384 SHA-224, SHA-512/224, SHA3-224 \u2265 256 SHA-512, SHA3-512 SHA-256, SHA-512/256, SHA-384, SHA-512, SHA3-256, SHA3-384, SHA3-512, KMAC256 Note that hash functions and applications providing less than 112 bits of security strength (i.e., \u2264 80, as shown in orange above) are no longer approved for applying cryptographic protection for federal government information (e.g., generating a digital signature).",
+          "support": 1.0
+        },
+        {
+          "sentence": "Table 3 lists the approved hash functions specified in FIPS 186 and FIPS 202 with the smallest output block length that can be used to provide each identified security strength for various hashfunction applications: digital signatures, HMAC, KMAC, key derivation, and random bit generation.",
+          "support": 1.0
+        }
+      ],
+      "key_facts_expected": [
+        "112"
+      ],
+      "key_facts_found": [
+        "112"
+      ],
+      "key_fact_recall": 1.0,
+      "token_f1": 0.065
+    },
+    {
+      "id": "q11",
+      "question": "By what date did federal agencies have to support TLS 1.3?",
+      "gold_doc": "800-52r2",
+      "gold_answer": "January 1, 2024.",
+      "retrieved_docs": [
+        "800-52r2"
+      ],
+      "answer": "Agencies shall support TLS 1.3 by January 1, 2024. 4.1 Protocol Version Support The client shall be configured to use TLS 1.2 and should be configured to use TLS 1.3. After this date, servers shall support TLS 1.3 for both government-only and citizen or business-facing applications.",
+      "citations": [
+        {
+          "doc_id": "800-52r2",
+          "page_start": 42,
+          "page_end": 42
+        },
+        {
+          "doc_id": "800-52r2",
+          "page_start": 42,
+          "page_end": 42
+        },
+        {
+          "doc_id": "800-52r2",
+          "page_start": 17,
+          "page_end": 17
+        }
+      ],
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "first_gold_rank": 1,
+      "mrr": 1.0,
+      "faithfulness": 1.0,
+      "mean_support": 1.0,
+      "sentence_support": [
+        {
+          "sentence": "Agencies shall support TLS 1.3 by January 1, 2024.",
+          "support": 1.0
+        },
+        {
+          "sentence": "4.1 Protocol Version Support The client shall be configured to use TLS 1.2 and should be configured to use TLS 1.3.",
+          "support": 1.0
+        },
+        {
+          "sentence": "After this date, servers shall support TLS 1.3 for both government-only and citizen or business-facing applications.",
+          "support": 1.0
+        }
+      ],
+      "key_facts_expected": [
+        "2024"
+      ],
+      "key_facts_found": [
+        "2024"
+      ],
+      "key_fact_recall": 1.0,
+      "token_f1": 0.182
+    },
+    {
+      "id": "q12",
+      "question": "What term does SP 800-123 use for a host with strong security controls and the least functionality possible?",
+      "gold_doc": "800-123",
+      "gold_answer": "A bastion host.",
+      "retrieved_docs": [
+        "800-190",
+        "800-123",
+        "800-160v1r1",
+        "800-92"
+      ],
+      "answer": "Organizations that cannot use a container-specific OS should follow the guidance in NIST SP 800-123, Guide to General Server Security [23] to reduce the attack surface of their hosts as much as possible. A bastion host has particularly strong security controls and is configured so as to offer the least functionality possible. Limiting functionality and resolving security weaknesses have a common goal: give attackers as few opportunities as possible to breach a system.",
+      "citations": [
+        {
+          "doc_id": "800-190",
+          "page_start": 38,
+          "page_end": 38
+        },
+        {
+          "doc_id": "800-123",
+          "page_start": 26,
+          "page_end": 26
+        },
+        {
+          "doc_id": "800-123",
+          "page_start": 14,
+          "page_end": 14
+        }
+      ],
+      "hit@1": 0,
+      "hit@3": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "first_gold_rank": 2,
+      "mrr": 0.5,
+      "faithfulness": 1.0,
+      "mean_support": 1.0,
+      "sentence_support": [
+        {
+          "sentence": "Organizations that cannot use a container-specific OS should follow the guidance in NIST SP 800-123, Guide to General Server Security [23] to reduce the attack surface of their hosts as much as possible.",
+          "support": 1.0
+        },
+        {
+          "sentence": "A bastion host has particularly strong security controls and is configured so as to offer the least functionality possible.",
+          "support": 1.0
+        },
+        {
+          "sentence": "Limiting functionality and resolving security weaknesses have a common goal: give attackers as few opportunities as possible to breach a system.",
+          "support": 1.0
+        }
+      ],
+      "key_facts_expected": [
+        "bastion"
+      ],
+      "key_facts_found": [
+        "bastion"
+      ],
+      "key_fact_recall": 1.0,
+      "token_f1": 0.083
+    },
+    {
+      "id": "q13",
+      "question": "What is least privilege, as SP 800-123 defines it?",
+      "gold_doc": "800-123",
+      "gold_answer": "Each task, process or user gets the minimum rights needed to do its job.",
+      "retrieved_docs": [
+        "800-171r3",
+        "800-53r5",
+        "800-82r3"
+      ],
+      "answer": "Access Control (AC) NIST SP 800-53 CONTROLS MODERATE BASELINE TAILORING CRITERIA SECURITY REQUIREMENT AC-01 Policy and Procedures CUI 03.15.01 AC-02 Account Management CUI 03.01.01 AC-02(01) Account Management | Automated System Account Management NCO \u2014 AC-02(02) Account Management | Automated Temporary and Emergency Account Management NCO \u2014 AC-02(03) Account Management | Disable Accounts CUI 03.01.01 AC-02(04) Account Management | Automated Audit Actions NCO \u2014 AC-02(05) Account Management | Inactivity Logout CUI 03.01.01 AC-02(13) Account Management | Disable Accounts for High-Risk Individuals CUI 03.01.01 AC-03 Access Enforcement CUI 03.01.02 AC-04 Information Flow Enforcement CUI 03.01.03 AC-05 Separation of Duties CUI 03.01.04 AC-06 Least Privilege CUI 03.01.05 AC-06(01) Least Privilege | Authorize Access to Security Functions CUI 03.01.05 NIST SP 800-53 CONTROLS MODERATE BASELINE TAILORING CRITERIA SECURITY REQUIREMENT AC-06(02) Least Privilege | Non-Privileged Access for Non-Security Functions CUI 03.01.06 AC-06(05) Least Privilege | Privileged Accounts CUI 03.01.06 AC-06(07) Least Privilege | Review of User Privileges CUI 03.01.05 AC-06(09) Least Privilege | Log Use of (7) DEVELOPER SECURITY AND PRIVACY ARCHITECTURE AND DESIGN | STRUCTURE FOR LEAST PRIVILEGE Require the developer of the system, system component, or system service to structure security-relevant hardware, software, and firmware to facilitate controlling access with least privilege. Source Control: AC-05 Supporting Publications: SP 800-162 [22], SP 800-178 [23] 03.01.05 Least Privilege a.",
+      "citations": [
+        {
+          "doc_id": "800-171r3",
+          "page_start": 103,
+          "page_end": 104
+        },
+        {
+          "doc_id": "800-53r5",
+          "page_start": 314,
+          "page_end": 314
+        },
+        {
+          "doc_id": "800-171r3",
+          "page_start": 20,
+          "page_end": 20
+        }
+      ],
+      "hit@1": 0,
+      "hit@3": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "first_gold_rank": null,
+      "mrr": 0.0,
+      "faithfulness": 1.0,
+      "mean_support": 0.91,
+      "sentence_support": [
+        {
+          "sentence": "Access Control (AC) NIST SP 800-53 CONTROLS MODERATE BASELINE TAILORING CRITERIA SECURITY REQUIREMENT AC-01 Policy and Procedures CUI 03.15.01 AC-02 Account Management CUI 03.01.01 AC-02(01) Account Management | Automated System Account Management NCO \u2014 AC-02(02) Account Management | Automated Temporary and Emergency Account Management NCO \u2014 AC-02(03) Account Management | Disable Accounts CUI 03.01.01 AC-02(04) Account Management | Automated Audit Actions NCO \u2014 AC-02(05) Account Management | Inactivity Logout CUI 03.01.01 AC-02(13) Account Management | Disable Accounts for High-Risk Individuals CUI 03.01.01 AC-03 Access Enforcement CUI 03.01.02 AC-04 Information Flow Enforcement CUI 03.01.03 AC-05 Separation of Duties CUI 03.01.04 AC-06 Least Privilege CUI 03.01.05 AC-06(01) Least Privilege | Authorize Access to Security Functions CUI 03.01.05 NIST SP 800-53 CONTROLS MODERATE BASELINE TAILORING CRITERIA SECURITY REQUIREMENT AC-06(02) Least Privilege | Non-Privileged Access for Non-Security Functions CUI 03.01.06 AC-06(05) Least Privilege | Privileged Accounts CUI 03.01.06 AC-06(07) Least Privilege | Review of User Privileges CUI 03.01.05 AC-06(09) Least Privilege | Log Use of (7) DEVELOPER SECURITY AND PRIVACY ARCHITECTURE AND DESIGN | STRUCTURE FOR LEAST PRIVILEGE Require the developer of the system, system component, or system service to structure security-relevant hardware, software, and firmware to facilitate controlling access with least privilege.",
+          "support": 0.821
+        },
+        {
+          "sentence": "Source Control: AC-05 Supporting Publications: SP 800-162 [22], SP 800-178 [23] 03.01.05 Least Privilege a.",
+          "support": 1.0
+        }
+      ],
+      "key_facts_expected": [
+        "minimum rights"
+      ],
+      "key_facts_found": [],
+      "key_fact_recall": 0.0,
+      "token_f1": 0.01
+    },
+    {
+      "id": "q14",
+      "question": "Which three cloud service delivery models does SP 800-144 describe?",
+      "gold_doc": "800-144",
+      "gold_answer": "Software-as-a-Service, Platform-as-a-Service and Infrastructure-as-a-Service.",
+      "retrieved_docs": [
+        "800-144"
+      ],
+      "answer": "2.2 Service Models Just as deployment models play an important role in cloud computing, service models are also an important consideration. A service model can be actualized as a public cloud or as any of the other deployment models. Three well-known and often-used service models are the following [Lea09, Mel11, Vaq09, You08]: \uf03c Software-as-a-Service.",
+      "citations": [
+        {
+          "doc_id": "800-144",
+          "page_start": 14,
+          "page_end": 14
+        },
+        {
+          "doc_id": "800-144",
+          "page_start": 14,
+          "page_end": 14
+        },
+        {
+          "doc_id": "800-144",
+          "page_start": 14,
+          "page_end": 14
+        }
+      ],
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "first_gold_rank": 1,
+      "mrr": 1.0,
+      "faithfulness": 1.0,
+      "mean_support": 1.0,
+      "sentence_support": [
+        {
+          "sentence": "2.2 Service Models Just as deployment models play an important role in cloud computing, service models are also an important consideration.",
+          "support": 1.0
+        },
+        {
+          "sentence": "A service model can be actualized as a public cloud or as any of the other deployment models.",
+          "support": 1.0
+        },
+        {
+          "sentence": "Three well-known and often-used service models are the following [Lea09, Mel11, Vaq09, You08]: \uf03c Software-as-a-Service.",
+          "support": 1.0
+        }
+      ],
+      "key_facts_expected": [
+        "software-as-a-service",
+        "platform-as-a-service",
+        "infrastructure-as-a-service"
+      ],
+      "key_facts_found": [
+        "software-as-a-service"
+      ],
+      "key_fact_recall": 0.333,
+      "token_f1": 0.054
+    },
+    {
+      "id": "q15",
+      "question": "Which step did SP 800-37 Rev 2 add to the Risk Management Framework?",
+      "gold_doc": "800-37r2",
+      "gold_answer": "The Prepare step.",
+      "retrieved_docs": [
+        "800-82r3"
+      ],
+      "answer": "2 [SP800-37r2], Prepare Step, Task P-2, Risk Management Strategy. Define the OT Cybersecurity Strategy An organization-wide risk management strategy is foundational to developing an OT cybersecurity strategy.4 4 For additional information on developing an organization-wide risk management strategy, refer to NIST SP 800-37, Rev. 2, Risk Management Framework for Information Systems and Organizations: A System Life Cycle Approach for Security and Privacy \u2022 NIST SP 800-40, Rev.",
+      "citations": [
+        {
+          "doc_id": "800-82r3",
+          "page_start": 56,
+          "page_end": 57
+        },
+        {
+          "doc_id": "800-82r3",
+          "page_start": 56,
+          "page_end": 57
+        },
+        {
+          "doc_id": "800-82r3",
+          "page_start": 209,
+          "page_end": 210
+        }
+      ],
+      "hit@1": 0,
+      "hit@3": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "first_gold_rank": null,
+      "mrr": 0.0,
+      "faithfulness": 1.0,
+      "mean_support": 1.0,
+      "sentence_support": [
+        {
+          "sentence": "2 [SP800-37r2], Prepare Step, Task P-2, Risk Management Strategy.",
+          "support": 1.0
+        },
+        {
+          "sentence": "Define the OT Cybersecurity Strategy An organization-wide risk management strategy is foundational to developing an OT cybersecurity strategy.4 4 For additional information on developing an organization-wide risk management strategy, refer to NIST SP 800-37, Rev.",
+          "support": 1.0
+        },
+        {
+          "sentence": "2, Risk Management Framework for Information Systems and Organizations: A System Life Cycle Approach for Security and Privacy \u2022 NIST SP 800-40, Rev.",
+          "support": 1.0
+        }
+      ],
+      "key_facts_expected": [
+        "prepare"
+      ],
+      "key_facts_found": [
+        "prepare"
+      ],
+      "key_fact_recall": 1.0,
+      "token_f1": 0.074
+    },
+    {
+      "id": "q16",
+      "question": "What are the four practice groups in the SSDF, SP 800-218?",
+      "gold_doc": "800-218",
+      "gold_answer": "Prepare the Organization, Protect the Software, Produce Well-Secured Software, Respond to Vulnerabilities.",
+      "retrieved_docs": [
+        "800-218"
+      ],
+      "answer": "2 The Secure Software Development Framework This document defines version 1.1 of the Secure Software Development Framework (SSDF) with fundamental, sound, and secure recommended practices based on established secure software development practice documents. The practices are organized into four groups: 1. NIST Special Publication 800-218 Secure Software Development Framework (SSDF) Version 1.1: Recommendations for Mitigating the Risk of Software Vulnerabilities Murugiah Souppaya Karen Scarfone Donna Dodson This publication is available free of charge from: https://doi.org/10.6028/NIST.SP.800-218 NIST Special Publication 800-218 Secure Software Development Framework (SSDF) Version 1.1: Recommendations for Mitigating the Risk of Software Vulnerabilities Murugiah Souppaya Computer Security Division Information Technology Laboratory Karen Scarfone Scarfone Cybersecurity Clifton, VA Donna Dodson* * Former NIST employee; all work for this publication was done while at NIST.",
+      "citations": [
+        {
+          "doc_id": "800-218",
+          "page_start": 12,
+          "page_end": 13
+        },
+        {
+          "doc_id": "800-218",
+          "page_start": 12,
+          "page_end": 13
+        },
+        {
+          "doc_id": "800-218",
+          "page_start": 1,
+          "page_end": 3
+        }
+      ],
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "first_gold_rank": 1,
+      "mrr": 1.0,
+      "faithfulness": 1.0,
+      "mean_support": 1.0,
+      "sentence_support": [
+        {
+          "sentence": "2 The Secure Software Development Framework This document defines version 1.1 of the Secure Software Development Framework (SSDF) with fundamental, sound, and secure recommended practices based on established secure software development practice documents.",
+          "support": 1.0
+        },
+        {
+          "sentence": "The practices are organized into four groups: 1.",
+          "support": 1.0
+        },
+        {
+          "sentence": "NIST Special Publication 800-218 Secure Software Development Framework (SSDF) Version 1.1: Recommendations for Mitigating the Risk of Software Vulnerabilities Murugiah Souppaya Karen Scarfone Donna Dodson This publication is available free of charge from: https://doi.org/10.6028/NIST.SP.800-218 NIST Special Publication 800-218 Secure Software Development Framework (SSDF) Version 1.1: Recommendations for Mitigating the Risk of Software Vulnerabilities Murugiah Souppaya Computer Security Division Information Technology Laboratory Karen Scarfone Scarfone Cybersecurity Clifton, VA Donna Dodson* * Former NIST employee; all work for this publication was done while at NIST.",
+          "support": 1.0
+        }
+      ],
+      "key_facts_expected": [
+        "prepare the organization",
+        "protect the software",
+        "produce well-secured software",
+        "respond to vulnerabilities"
+      ],
+      "key_facts_found": [],
+      "key_fact_recall": 0.0,
+      "token_f1": 0.056
+    },
+    {
+      "id": "q17",
+      "question": "What should be deployed to prevent, detect and respond to threats aimed at containers at runtime?",
+      "gold_doc": "800-190",
+      "gold_answer": "A dedicated container security solution.",
+      "retrieved_docs": [
+        "800-190"
+      ],
+      "answer": "Deploy and use a dedicated container security solution capable of preventing, detecting, and responding to threats aimed at containers during runtime. 4.4.4 App vulnerabilities Existing host-based intrusion detection processes and tools are often unable to detect and prevent attacks within containers due to the differing technical architecture and operational practices 7 For more information on seccomp, see https://www.kernel.org/doc/Documentation/prctl/seccomp_filter.txt. previously discussed. These profiles should then be able to prevent and detect anomalies at runtime, including events such as: \u2022 Invalid or unexpected process execution, \u2022 Invalid or unexpected system calls, \u2022 Changes to protected configuration files and binaries, \u2022 Writes to unexpected locations and file types, \u2022 Creation of unexpected network listeners, \u2022 Traffic sent to unexpected network destinations, and \u2022 Malware storage or execution.",
+      "citations": [
+        {
+          "doc_id": "800-190",
+          "page_start": 8,
+          "page_end": 8
+        },
+        {
+          "doc_id": "800-190",
+          "page_start": 37,
+          "page_end": 38
+        },
+        {
+          "doc_id": "800-190",
+          "page_start": 37,
+          "page_end": 38
+        }
+      ],
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "first_gold_rank": 1,
+      "mrr": 1.0,
+      "faithfulness": 1.0,
+      "mean_support": 1.0,
+      "sentence_support": [
+        {
+          "sentence": "Deploy and use a dedicated container security solution capable of preventing, detecting, and responding to threats aimed at containers during runtime.",
+          "support": 1.0
+        },
+        {
+          "sentence": "4.4.4 App vulnerabilities Existing host-based intrusion detection processes and tools are often unable to detect and prevent attacks within containers due to the differing technical architecture and operational practices 7 For more information on seccomp, see https://www.kernel.org/doc/Documentation/prctl/seccomp_filter.txt. previously discussed.",
+          "support": 1.0
+        },
+        {
+          "sentence": "These profiles should then be able to prevent and detect anomalies at runtime, including events such as: \u2022 Invalid or unexpected process execution, \u2022 Invalid or unexpected system calls, \u2022 Changes to protected configuration files and binaries, \u2022 Writes to unexpected locations and file types, \u2022 Creation of unexpected network listeners, \u2022 Traffic sent to unexpected network destinations, and \u2022 Malware storage or execution.",
+          "support": 1.0
+        }
+      ],
+      "key_facts_expected": [
+        "container security solution"
+      ],
+      "key_facts_found": [
+        "container security solution"
+      ],
+      "key_fact_recall": 1.0,
+      "token_f1": 0.092
+    },
+    {
+      "id": "q18",
+      "question": "Which sanitization method rewrites or resets the storage media to a factory state?",
+      "gold_doc": "800-88r2",
+      "gold_answer": "The clear sanitization method.",
+      "retrieved_docs": [
+        "800-88r2"
+      ],
+      "answer": "Clear sanitization techniques can vary contextually for ISM other than dedicated storage devices, where the ISM (e.g., a basic cell phone, a piece of office equipment) only provides the ability to return the ISM to its factory state (e.g., deleting the file pointers) and does not directly support the ability to rewrite or apply ISM-specific techniques to the non-volatile storage contents. that only uses magnetic storage media for persistent storage. media sanitization The actions taken to render data written on media unrecoverable by both logical and state-of-the-art laboratory techniques. medium/media Material on which data may be recorded, such as paper, punched cards, film, magnetic tape, magnetic disks, solid state devices, or optical discs. melting/melt A physically destructive method of sanitizing media. Typically applied through the standard read and write commands to the storage device, such as by rewriting with a new value or using a menu option to reset the device to the factory state, where rewriting is not supported. coercivity A measure of the ability of a ferromagnetic material to withstand an external magnetic field without becoming demagnetized. cryptographic erase (CE) A purge sanitization technique in which key sanitization is applied to one or more keys providing confidentiality protections for the encrypted target data, making recovery of the decrypted target data infeasible. cut/cutting The use of a tool or physical technique to break the surface of electronic storage media, potentially breaking the media into two or more pieces and making it difficult or infeasible to recover the data using state-of-the-art laboratory techniques. data A representation of information, including digital and non-digital formats, from which understandable information is derived. degauss To reduce the magnetic flux to virtual zero by applying a reverse magnetizing field that is matched to the ISM coercivity.",
+      "citations": [
+        {
+          "doc_id": "800-88r2",
+          "page_start": 18,
+          "page_end": 19
+        },
+        {
+          "doc_id": "800-88r2",
+          "page_start": 42,
+          "page_end": 42
+        },
+        {
+          "doc_id": "800-88r2",
+          "page_start": 41,
+          "page_end": 41
+        }
+      ],
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "first_gold_rank": 1,
+      "mrr": 1.0,
+      "faithfulness": 0.5,
+      "mean_support": 0.787,
+      "sentence_support": [
+        {
+          "sentence": "Clear sanitization techniques can vary contextually for ISM other than dedicated storage devices, where the ISM (e.g., a basic cell phone, a piece of office equipment) only provides the ability to return the ISM to its factory state (e.g., deleting the file pointers) and does not directly support the ability to rewrite or apply ISM-specific techniques to the non-volatile storage contents. that only uses magnetic storage media for persistent storage. media sanitization The actions taken to render data written on media unrecoverable by both logical and state-of-the-art laboratory techniques. medium/media Material on which data may be recorded, such as paper, punched cards, film, magnetic tape, magnetic disks, solid state devices, or optical discs. melting/melt A physically destructive method of sanitizing media.",
+          "support": 0.574
+        },
+        {
+          "sentence": "Typically applied through the standard read and write commands to the storage device, such as by rewriting with a new value or using a menu option to reset the device to the factory state, where rewriting is not supported. coercivity A measure of the ability of a ferromagnetic material to withstand an external magnetic field without becoming demagnetized. cryptographic erase (CE) A purge sanitization technique in which key sanitization is applied to one or more keys providing confidentiality protections for the encrypted target data, making recovery of the decrypted target data infeasible. cut/cutting The use of a tool or physical technique to break the surface of electronic storage media, potentially breaking the media into two or more pieces and making it difficult or infeasible to recover the data using state-of-the-art laboratory techniques. data A representation of information, including digital and non-digital formats, from which understandable information is derived. degauss To reduce the magnetic flux to virtual zero by applying a reverse magnetizing field that is matched to the ISM coercivity.",
+          "support": 1.0
+        }
+      ],
+      "key_facts_expected": [
+        "clear"
+      ],
+      "key_facts_found": [
+        "clear"
+      ],
+      "key_fact_recall": 1.0,
+      "token_f1": 0.033
+    },
+    {
+      "id": "q19",
+      "question": "Which sanitization method makes recovery infeasible with state-of-the-art laboratory techniques but keeps the media reusable?",
+      "gold_doc": "800-88r2",
+      "gold_answer": "The purge sanitization method.",
+      "retrieved_docs": [
+        "800-88r2"
+      ],
+      "answer": "to a powder or dust. purge A method of sanitization that applies physical or logical techniques to render target data recovery infeasible using state-of-the-art laboratory techniques. read A fundamental process in an information system that only results in the flow of information from ISM to a requester. read-only memory (ROM) A pre-recorded ISM that can only be read from and not written to. record To write data on an ISM, such as a magnetic tape, magnetic disk, or optical disk. sanitization A process or method to sanitize. sanitization method Actions that can be taken to sanitize media, such as clear, purge, and destroy. sanitization technique A technology-specific approach associated with a sanitization method that can be used to sanitize a specific type of media. sanitize To render access to target data on the media infeasible for a given level of effort. security strength The amount of computational work required to break a cryptographic algorithm or system, often measured in bits. shred A method of sanitizing media. The act of grinding to a powder or dust. purge A method of sanitization that applies physical or logical techniques to render target data recovery infeasible using state-of-the-art laboratory techniques. read A fundamental process in an information system that only results in the flow laboratory techniques. data A representation of information, including digital and non-digital formats, from which understandable information is derived. degauss To reduce the magnetic flux to virtual zero by applying a reverse magnetizing field that is matched to the ISM coercivity. destroy A method of sanitization that renders target data recovery infeasible using state-of-the-art laboratory techniques and results in the subsequent inability to use the media to store data. disintegration/disintegrate A physically destructive method of sanitizing media.",
+      "citations": [
+        {
+          "doc_id": "800-88r2",
+          "page_start": 42,
+          "page_end": 43
+        },
+        {
+          "doc_id": "800-88r2",
+          "page_start": 42,
+          "page_end": 42
+        },
+        {
+          "doc_id": "800-88r2",
+          "page_start": 41,
+          "page_end": 41
+        }
+      ],
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "first_gold_rank": 1,
+      "mrr": 1.0,
+      "faithfulness": 1.0,
+      "mean_support": 0.877,
+      "sentence_support": [
+        {
+          "sentence": "to a powder or dust. purge A method of sanitization that applies physical or logical techniques to render target data recovery infeasible using state-of-the-art laboratory techniques. read A fundamental process in an information system that only results in the flow of information from ISM to a requester. read-only memory (ROM) A pre-recorded ISM that can only be read from and not written to. record To write data on an ISM, such as a magnetic tape, magnetic disk, or optical disk. sanitization A process or method to sanitize. sanitization method Actions that can be taken to sanitize media, such as clear, purge, and destroy. sanitization technique A technology-specific approach associated with a sanitization method that can be used to sanitize a specific type of media. sanitize To render access to target data on the media infeasible for a given level of effort. security strength The amount of computational work required to break a cryptographic algorithm or system, often measured in bits. shred A method of sanitizing media.",
+          "support": 1.0
+        },
+        {
+          "sentence": "The act of grinding to a powder or dust. purge A method of sanitization that applies physical or logical techniques to render target data recovery infeasible using state-of-the-art laboratory techniques. read A fundamental process in an information system that only results in the flow laboratory techniques. data A representation of information, including digital and non-digital formats, from which understandable information is derived. degauss To reduce the magnetic flux to virtual zero by applying a reverse magnetizing field that is matched to the ISM coercivity. destroy A method of sanitization that renders target data recovery infeasible using state-of-the-art laboratory techniques and results in the subsequent inability to use the media to store data. disintegration/disintegrate A physically destructive method of sanitizing media.",
+          "support": 0.754
+        }
+      ],
+      "key_facts_expected": [
+        "purge"
+      ],
+      "key_facts_found": [
+        "purge"
+      ],
+      "key_fact_recall": 1.0,
+      "token_f1": 0.034
+    },
+    {
+      "id": "q20",
+      "question": "What do microservices use to convey authorization decisions between services?",
+      "gold_doc": "800-204",
+      "gold_answer": "A standardized token, such as a JSON web token.",
+      "retrieved_docs": [
+        "800-204"
+      ],
+      "answer": "For authorization, a centralized architecture for provisioning and enforcement of access policies governing access to all microservices is required due to the sheer number of services, the implementation of services using APIs, and the need for service composition to support real-world business transactions (e.g., customer order processing and shipping). A standardized, platform-neutral method for conveying authorization decisions through a standardized token (e.g., JSON web tokens (JWT), some of which can be OAuth 2.0 access tokens encoded in JSON format [15]) is also required since each of the microservices may be implemented in a different language or platform framework. Policy provisioning and computation of access decisions require the use of an authorization server.",
+      "citations": [
+        {
+          "doc_id": "800-204",
+          "page_start": 25,
+          "page_end": 25
+        },
+        {
+          "doc_id": "800-204",
+          "page_start": 25,
+          "page_end": 25
+        },
+        {
+          "doc_id": "800-204",
+          "page_start": 25,
+          "page_end": 25
+        }
+      ],
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "first_gold_rank": 1,
+      "mrr": 1.0,
+      "faithfulness": 1.0,
+      "mean_support": 1.0,
+      "sentence_support": [
+        {
+          "sentence": "For authorization, a centralized architecture for provisioning and enforcement of access policies governing access to all microservices is required due to the sheer number of services, the implementation of services using APIs, and the need for service composition to support real-world business transactions (e.g., customer order processing and shipping).",
+          "support": 1.0
+        },
+        {
+          "sentence": "A standardized, platform-neutral method for conveying authorization decisions through a standardized token (e.g., JSON web tokens (JWT), some of which can be OAuth 2.0 access tokens encoded in JSON format [15]) is also required since each of the microservices may be implemented in a different language or platform framework.",
+          "support": 1.0
+        },
+        {
+          "sentence": "Policy provisioning and computation of access decisions require the use of an authorization server.",
+          "support": 1.0
+        }
+      ],
+      "key_facts_expected": [
+        "token"
+      ],
+      "key_facts_found": [
+        "token"
+      ],
+      "key_fact_recall": 1.0,
+      "token_f1": 0.104
+    },
+    {
+      "id": "q21",
+      "question": "What two things can a user do to a mobile device that bypass built-in restrictions on security and OS use?",
+      "gold_doc": "800-124r2",
+      "gold_answer": "Jailbreaking or rooting the device.",
+      "retrieved_docs": [
+        "800-124r2"
+      ],
+      "answer": "For example, jailbreaking or rooting a device bypasses built-in restrictions on security, OS use, and other functions. This accessibility poses significant security risks, especially for mobile device platforms and app stores that do not place security restrictions or other limitations on third-party app publishing. Mobile malware on a mobile device can use these sensors to unknowingly collect information about the user or the administrator.",
+      "citations": [
+        {
+          "doc_id": "800-124r2",
+          "page_start": 21,
+          "page_end": 21
+        },
+        {
+          "doc_id": "800-124r2",
+          "page_start": 22,
+          "page_end": 22
+        },
+        {
+          "doc_id": "800-124r2",
+          "page_start": 22,
+          "page_end": 22
+        }
+      ],
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "first_gold_rank": 1,
+      "mrr": 1.0,
+      "faithfulness": 1.0,
+      "mean_support": 1.0,
+      "sentence_support": [
+        {
+          "sentence": "For example, jailbreaking or rooting a device bypasses built-in restrictions on security, OS use, and other functions.",
+          "support": 1.0
+        },
+        {
+          "sentence": "This accessibility poses significant security risks, especially for mobile device platforms and app stores that do not place security restrictions or other limitations on third-party app publishing.",
+          "support": 1.0
+        },
+        {
+          "sentence": "Mobile malware on a mobile device can use these sensors to unknowingly collect information about the user or the administrator.",
+          "support": 1.0
+        }
+      ],
+      "key_facts_expected": [
+        "jailbreaking",
+        "rooting"
+      ],
+      "key_facts_found": [
+        "jailbreaking",
+        "rooting"
+      ],
+      "key_fact_recall": 1.0,
+      "token_f1": 0.136
+    },
+    {
+      "id": "q22",
+      "question": "How should an organization prioritize its log management requirements?",
+      "gold_doc": "800-92",
+      "gold_answer": "By perceived reduction of risk and the expected time and resources needed.",
+      "retrieved_docs": [
+        "800-92"
+      ],
+      "answer": "After an organization defines its requirements and goals for the log management process, it should then prioritize the requirements and goals based on the organization\u2019s perceived reduction of risk and the expected time and resources needed to perform log management functions. Organizations should prioritize log management appropriately throughout the organization. The following four measures give a brief explanation of these solutions: Prioritize log management appropriately throughout the organization.",
+      "citations": [
+        {
+          "doc_id": "800-92",
+          "page_start": 8,
+          "page_end": 8
+        },
+        {
+          "doc_id": "800-92",
+          "page_start": 8,
+          "page_end": 8
+        },
+        {
+          "doc_id": "800-92",
+          "page_start": 22,
+          "page_end": 22
+        }
+      ],
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "first_gold_rank": 1,
+      "mrr": 1.0,
+      "faithfulness": 1.0,
+      "mean_support": 1.0,
+      "sentence_support": [
+        {
+          "sentence": "After an organization defines its requirements and goals for the log management process, it should then prioritize the requirements and goals based on the organization\u2019s perceived reduction of risk and the expected time and resources needed to perform log management functions.",
+          "support": 1.0
+        },
+        {
+          "sentence": "Organizations should prioritize log management appropriately throughout the organization.",
+          "support": 1.0
+        },
+        {
+          "sentence": "The following four measures give a brief explanation of these solutions: Prioritize log management appropriately throughout the organization.",
+          "support": 1.0
+        }
+      ],
+      "key_facts_expected": [
+        "risk"
+      ],
+      "key_facts_found": [
+        "risk"
+      ],
+      "key_fact_recall": 1.0,
+      "token_f1": 0.269
+    },
+    {
+      "id": "q23",
+      "question": "Which sections of SP 800-209 give the security recommendations and guidelines for storage deployments?",
+      "gold_doc": "800-209",
+      "gold_answer": "Sections 4.1 through 4.12.",
+      "retrieved_docs": [
+        "800-209",
+        "800-82r3"
+      ],
+      "answer": "4 Security Guidelines for Storage Deployments The following sections 4.1 through 4.12 provide security recommendations and guidelines for storage infrastructure. 1, Guidelines for Media Sanitation \u2022 NIST SP 800-100, Information Security Handbook: A Guide for Managers \u2022 NIST SP 800-209, Security Guidelines for Storage Infrastructure OT-Specific Recommendations and Guidance Processes and procedures for the handling of 1, Managing the Security of Information Exchanges \u2022 NIST SP 800-111, Guide to Storage Encryption Technologies for End User Devices \u2022 NIST SP 800-209, Security Guidelines for Storage Infrastructure OT-Specific Recommendations and Guidance Identify critical physical and electronic file types and data to protect while at rest.",
+      "citations": [
+        {
+          "doc_id": "800-209",
+          "page_start": 37,
+          "page_end": 38
+        },
+        {
+          "doc_id": "800-82r3",
+          "page_start": 135,
+          "page_end": 136
+        },
+        {
+          "doc_id": "800-82r3",
+          "page_start": 126,
+          "page_end": 126
+        }
+      ],
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "first_gold_rank": 1,
+      "mrr": 1.0,
+      "faithfulness": 1.0,
+      "mean_support": 0.895,
+      "sentence_support": [
+        {
+          "sentence": "4 Security Guidelines for Storage Deployments The following sections 4.1 through 4.12 provide security recommendations and guidelines for storage infrastructure.",
+          "support": 1.0
+        },
+        {
+          "sentence": "1, Guidelines for Media Sanitation \u2022 NIST SP 800-100, Information Security Handbook: A Guide for Managers \u2022 NIST SP 800-209, Security Guidelines for Storage Infrastructure OT-Specific Recommendations and Guidance Processes and procedures for the handling of 1, Managing the Security of Information Exchanges \u2022 NIST SP 800-111, Guide to Storage Encryption Technologies for End User Devices \u2022 NIST SP 800-209, Security Guidelines for Storage Infrastructure OT-Specific Recommendations and Guidance Identify critical physical and electronic file types and data to protect while at rest.",
+          "support": 0.789
+        }
+      ],
+      "key_facts_expected": [
+        "4.12"
+      ],
+      "key_facts_found": [
+        "4.12"
+      ],
+      "key_fact_recall": 1.0,
+      "token_f1": 0.078
+    },
+    {
+      "id": "q24",
+      "question": "What does SP 800-82 Rev 3 give guidance on securing?",
+      "gold_doc": "800-82r3",
+      "gold_answer": "Operational technology, while addressing its performance, reliability and safety requirements.",
+      "retrieved_docs": [
+        "800-82r3"
+      ],
+      "answer": "3 Operational Technology Overlay (\u201cNIST SP 800-82 Rev 3 OT Overlay\u201d). Focus areas include cryptographic technology and applications, advanced authentication, public key infrastructure, internetworking security, criteria and assurance, and security management and support. https://csrc.nist.gov/publications/sp800 In addition to NIST SP 800-82, the following is an abbreviated list of additional 800 series documents that are broadly applicable to the OT security community: \u2022 NIST SP 800-30, Rev. NIST SP 800 Series Cybersecurity Guidelines The NIST SP 800 series on information technology reports on the NIST ITL research, guidance, and outreach efforts in computer security and its collaborative activities with industry, government, and academic organizations.",
+      "citations": [
+        {
+          "doc_id": "800-82r3",
+          "page_start": 230,
+          "page_end": 230
+        },
+        {
+          "doc_id": "800-82r3",
+          "page_start": 209,
+          "page_end": 209
+        },
+        {
+          "doc_id": "800-82r3",
+          "page_start": 209,
+          "page_end": 209
+        }
+      ],
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "first_gold_rank": 1,
+      "mrr": 1.0,
+      "faithfulness": 1.0,
+      "mean_support": 1.0,
+      "sentence_support": [
+        {
+          "sentence": "3 Operational Technology Overlay (\u201cNIST SP 800-82 Rev 3 OT Overlay\u201d).",
+          "support": 1.0
+        },
+        {
+          "sentence": "Focus areas include cryptographic technology and applications, advanced authentication, public key infrastructure, internetworking security, criteria and assurance, and security management and support. https://csrc.nist.gov/publications/sp800 In addition to NIST SP 800-82, the following is an abbreviated list of additional 800 series documents that are broadly applicable to the OT security community: \u2022 NIST SP 800-30, Rev.",
+          "support": 1.0
+        },
+        {
+          "sentence": "NIST SP 800 Series Cybersecurity Guidelines The NIST SP 800 series on information technology reports on the NIST ITL research, guidance, and outreach efforts in computer security and its collaborative activities with industry, government, and academic organizations.",
+          "support": 1.0
+        }
+      ],
+      "key_facts_expected": [
+        "operational technology"
+      ],
+      "key_facts_found": [
+        "operational technology"
+      ],
+      "key_fact_recall": 1.0,
+      "token_f1": 0.047
+    },
+    {
+      "id": "q25",
+      "question": "What do organizations gain by exchanging cyber threat information within a sharing community?",
+      "gold_doc": "800-150",
+      "gold_answer": "The collective knowledge, experience and capabilities of the sharing community.",
+      "retrieved_docs": [
+        "800-150"
+      ],
+      "answer": "By exchanging cyber threat information within a sharing community, organizations can leverage the collective knowledge, experience, and capabilities of that sharing community to gain a more complete understanding of the threats the organization may face. By developing and sharing threat information, organizations gain Additionally, sharing of cyber threat information allows organizations to better detect campaigns that target particular industry sectors, business entities, or institutions.",
+      "citations": [
+        {
+          "doc_id": "800-150",
+          "page_start": 5,
+          "page_end": 5
+        },
+        {
+          "doc_id": "800-150",
+          "page_start": 11,
+          "page_end": 11
+        },
+        {
+          "doc_id": "800-150",
+          "page_start": 5,
+          "page_end": 5
+        }
+      ],
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "first_gold_rank": 1,
+      "mrr": 1.0,
+      "faithfulness": 1.0,
+      "mean_support": 0.948,
+      "sentence_support": [
+        {
+          "sentence": "By exchanging cyber threat information within a sharing community, organizations can leverage the collective knowledge, experience, and capabilities of that sharing community to gain a more complete understanding of the threats the organization may face.",
+          "support": 1.0
+        },
+        {
+          "sentence": "By developing and sharing threat information, organizations gain Additionally, sharing of cyber threat information allows organizations to better detect campaigns that target particular industry sectors, business entities, or institutions.",
+          "support": 0.895
+        }
+      ],
+      "key_facts_expected": [
+        "collective"
+      ],
+      "key_facts_found": [
+        "collective"
+      ],
+      "key_fact_recall": 1.0,
+      "token_f1": 0.245
+    },
+    {
+      "id": "q26",
+      "question": "What reduces the likelihood of harm from a breach involving PII?",
+      "gold_doc": "800-122",
+      "gold_answer": "Minimizing the amount of PII used, collected and stored.",
+      "retrieved_docs": [
+        "800-122"
+      ],
+      "answer": "The types of harm that could be caused by a breach involving PII at the moderate impact level include financial loss due to identity theft or denial of benefits, public humiliation, discrimination, and the potential for blackmail. A breach of the confidentiality of PII at the low impact level would not cause harm greater than inconvenience, such as changing a telephone number. The likelihood of harm caused by a breach involving PII is greatly reduced if an organization minimizes the amount of PII it uses, collects, and stores.",
+      "citations": [
+        {
+          "doc_id": "800-122",
+          "page_start": 18,
+          "page_end": 18
+        },
+        {
+          "doc_id": "800-122",
+          "page_start": 18,
+          "page_end": 18
+        },
+        {
+          "doc_id": "800-122",
+          "page_start": 8,
+          "page_end": 8
+        }
+      ],
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "first_gold_rank": 1,
+      "mrr": 1.0,
+      "faithfulness": 1.0,
+      "mean_support": 1.0,
+      "sentence_support": [
+        {
+          "sentence": "The types of harm that could be caused by a breach involving PII at the moderate impact level include financial loss due to identity theft or denial of benefits, public humiliation, discrimination, and the potential for blackmail.",
+          "support": 1.0
+        },
+        {
+          "sentence": "A breach of the confidentiality of PII at the low impact level would not cause harm greater than inconvenience, such as changing a telephone number.",
+          "support": 1.0
+        },
+        {
+          "sentence": "The likelihood of harm caused by a breach involving PII is greatly reduced if an organization minimizes the amount of PII it uses, collects, and stores.",
+          "support": 1.0
+        }
+      ],
+      "key_facts_expected": [
+        "minimiz"
+      ],
+      "key_facts_found": [],
+      "key_fact_recall": 0.0,
+      "token_f1": 0.071
+    },
+    {
+      "id": "q27",
+      "question": "What does enterprise patch management involve, per SP 800-40 Rev 4?",
+      "gold_doc": "800-40r4",
+      "gold_answer": "Identifying, prioritizing, acquiring, installing and verifying patches, updates and upgrades.",
+      "retrieved_docs": [
+        "800-40r4",
+        "800-82r3",
+        "800-190"
+      ],
+      "answer": "2] The third version, SP 800-40, Revision 3, Guide to Enterprise Patch Management Technologies (2013), was written under the assumption that readers already understood the basics of patch management and that what they most needed help with was implementing, configuring, securing, and using enterprise patch management technologies. 4, Guide to Enterprise Patch Management Planning: Preventive Maintenance for Technology \u2022 NIST SP 800-50, Building an Information Technology Security Awareness and Training Program \u2022 NIST SP 800-53, Rev. 4, Guide to Enterprise Patch Management Planning: Preventive Maintenance for Technology OT-Specific Recommendations and Guidance Significant care should be exercised when applying patches to OS components.",
+      "citations": [
+        {
+          "doc_id": "800-40r4",
+          "page_start": 8,
+          "page_end": 9
+        },
+        {
+          "doc_id": "800-82r3",
+          "page_start": 209,
+          "page_end": 210
+        },
+        {
+          "doc_id": "800-82r3",
+          "page_start": 141,
+          "page_end": 142
+        }
+      ],
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "first_gold_rank": 1,
+      "mrr": 1.0,
+      "faithfulness": 1.0,
+      "mean_support": 1.0,
+      "sentence_support": [
+        {
+          "sentence": "2] The third version, SP 800-40, Revision 3, Guide to Enterprise Patch Management Technologies (2013), was written under the assumption that readers already understood the basics of patch management and that what they most needed help with was implementing, configuring, securing, and using enterprise patch management technologies.",
+          "support": 1.0
+        },
+        {
+          "sentence": "4, Guide to Enterprise Patch Management Planning: Preventive Maintenance for Technology \u2022 NIST SP 800-50, Building an Information Technology Security Awareness and Training Program \u2022 NIST SP 800-53, Rev.",
+          "support": 1.0
+        },
+        {
+          "sentence": "4, Guide to Enterprise Patch Management Planning: Preventive Maintenance for Technology OT-Specific Recommendations and Guidance Significant care should be exercised when applying patches to OS components.",
+          "support": 1.0
+        }
+      ],
+      "key_facts_expected": [
+        "identifying",
+        "verifying"
+      ],
+      "key_facts_found": [],
+      "key_fact_recall": 0.0,
+      "token_f1": 0.025
+    },
+    {
+      "id": "q28",
+      "question": "What is SP 800-160 Volume 1 Revision 1 about?",
+      "gold_doc": "800-160v1r1",
+      "gold_answer": "Engineering trustworthy secure systems.",
+      "retrieved_docs": [
+        "800-37r2",
+        "800-123"
+      ],
+      "answer": "Special Publication 800-82, Revision 2, Guide to Industrial Control Systems (ICS) Security, May 2015. https://doi.org/10.6028/NIST.SP.800-82r2 [SP 800-88] National Institute of Standards and Technology Special Publication 800-88, Guidelines for Media Sanitization, December 2014. https://doi.org/10.6028/NIST.SP.800-88r1 [SP 800-128] National Institute of Standards and Technology Special Publication 800-128, Guide for Security-Focused Configuration Management of Information Systems, August 2011. https://doi.org/10.6028/NIST.SP.800-128 [SP 800-137] National Institute of Standards and Technology Special Publication 800-137, Information Security Continuous Monitoring for Federal Information Systems and Organizations, September 2011. https://doi.org/10.6028/NIST.SP.800-137 [SP 800-160 v1] National Institute of Standards and Technology Special Publication 800-160, Volume 1, Systems Security Engineering: Considerations for a Multidisciplinary Approach in the Engineering of Trustworthy Secure Systems, November 2016. https://doi.org/10.6028/NIST.SP.800-160v1 [SP 800-161] National Institute of Standards and Technology Special Publication 800-161, Supply Chain Risk Management Practices for Federal Information Systems and Organizations, April 2015. https://doi.org/10.6028/NIST.SP.800-161 [SP 800-181] National Institute of Standards and Technology Special Publication 800-181, National Initiative for Cybersecurity Education (NICE) Cybersecurity Workforce Framework, August 2017. https://doi.org/10.6028/NIST.SP.800-181 [IR 8011 v1] National Institute of Standards and Technology Interagency Report 8011, Volume 1, Automation Support for Security Control Assessments: Overview, Standards and Technology Special Publication 800-59, Guideline for Identifying an Information System as a National Security System, August 2003. https://doi.org/10.6028/NIST.SP.800-59 [SP 800-60 v1] National Institute of Standards and Technology Special Publication 800-60, Volume 1, Revision 1, Guide for Mapping Types of Information and Information Systems to Security Categories, August 2008. https://doi.org/10.6028/NIST.SP.800-60v1r1 [SP 800-60 v2] National Institute of Standards and Technology Special Publication 800-60, Volume 2, Revision 1, Guide for Mapping Types of Information and Information Systems to Security Categories: Appendices, August 2008. https://doi.org/10.6028/NIST.SP.800-60v2r1 [SP 800-61] National Institute of Standards and Technology Special Publication 800-61, Revision 2, Computer Security Incident Handling Guide, August 2012. https://doi.org/10.6028/NIST.SP.800-61r2 APPENDIX A PAGE 88 [SP 800-64] National Institute of Standards and Technology Special Publication 800-64, Revision 2, Security Considerations in the System Development Life Cycle, October 2008. https://doi.org/10.6028/NIST.SP.800-64r2 [SP 800-82] National Institute of Standards and Technology Special Publication 800-82, Revision 2, Guide to Industrial Control Systems (ICS) Security, May 2015. https://doi.org/10.6028/NIST.SP.800-82r2 [SP 800-88] National Institute of Standards and Technology Special Publication 800-88, Guidelines for Media Sanitization, December 2014. https://doi.org/10.6028/NIST.SP.800-88r1 [SP 800-128] National Institute of Standards and processes in NIST Special Publication 800-160, Volume 1 [SP 800-160 v1], with the relevant tasks in the RMF; \u2022 To integrate security-related, supply chain risk management (SCRM) concepts into the RMF to address untrustworthy suppliers, insertion of counterfeits, tampering, unauthorized production, theft, insertion of malicious code, and poor manufacturing and development practices throughout the SDLC; and \u2022 To allow for an organization-generated control selection approach to complement the traditional baseline control selection approach and support the use of the consolidated control catalog in NIST Special Publication 800-53, Revision 5.",
+      "citations": [
+        {
+          "doc_id": "800-37r2",
+          "page_start": 107,
+          "page_end": 107
+        },
+        {
+          "doc_id": "800-37r2",
+          "page_start": 106,
+          "page_end": 107
+        },
+        {
+          "doc_id": "800-37r2",
+          "page_start": 8,
+          "page_end": 9
+        }
+      ],
+      "hit@1": 0,
+      "hit@3": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "first_gold_rank": null,
+      "mrr": 0.0,
+      "faithfulness": 0.0,
+      "mean_support": 0.545,
+      "sentence_support": [
+        {
+          "sentence": "Special Publication 800-82, Revision 2, Guide to Industrial Control Systems (ICS) Security, May 2015. https://doi.org/10.6028/NIST.SP.800-82r2 [SP 800-88] National Institute of Standards and Technology Special Publication 800-88, Guidelines for Media Sanitization, December 2014. https://doi.org/10.6028/NIST.SP.800-88r1 [SP 800-128] National Institute of Standards and Technology Special Publication 800-128, Guide for Security-Focused Configuration Management of Information Systems, August 2011. https://doi.org/10.6028/NIST.SP.800-128 [SP 800-137] National Institute of Standards and Technology Special Publication 800-137, Information Security Continuous Monitoring for Federal Information Systems and Organizations, September 2011. https://doi.org/10.6028/NIST.SP.800-137 [SP 800-160 v1] National Institute of Standards and Technology Special Publication 800-160, Volume 1, Systems Security Engineering: Considerations for a Multidisciplinary Approach in the Engineering of Trustworthy Secure Systems, November 2016. https://doi.org/10.6028/NIST.SP.800-160v1 [SP 800-161] National Institute of Standards and Technology Special Publication 800-161, Supply Chain Risk Management Practices for Federal Information Systems and Organizations, April 2015. https://doi.org/10.6028/NIST.SP.800-161 [SP 800-181] National Institute of Standards and Technology Special Publication 800-181, National Initiative for Cybersecurity Education (NICE) Cybersecurity Workforce Framework, August 2017. https://doi.org/10.6028/NIST.SP.800-181 [IR 8011 v1] National Institute of Standards and Technology Interagency Report 8011, Volume 1, Automation Support for Security Control Assessments: Overview, Standards and Technology Special Publication 800-59, Guideline for Identifying an Information System as a National Security System, August 2003. https://doi.org/10.6028/NIST.SP.800-59 [SP 800-60 v1] National Institute of Standards and Technology Special Publication 800-60, Volume 1, Revision 1, Guide for Mapping Types of Information and Information Systems to Security Categories, August 2008. https://doi.org/10.6028/NIST.SP.800-60v1r1 [SP 800-60 v2] National Institute of Standards and Technology Special Publication 800-60, Volume 2, Revision 1, Guide for Mapping Types of Information and Information Systems to Security Categories: Appendices, August 2008. https://doi.org/10.6028/NIST.SP.800-60v2r1 [SP 800-61] National Institute of Standards and Technology Special Publication 800-61, Revision 2, Computer Security Incident Handling Guide, August 2012. https://doi.org/10.6028/NIST.SP.800-61r2 APPENDIX A PAGE 88 [SP 800-64] National Institute of Standards and Technology Special Publication 800-64, Revision 2, Security Considerations in the System Development Life Cycle, October 2008. https://doi.org/10.6028/NIST.SP.800-64r2 [SP 800-82] National Institute of Standards and Technology Special Publication 800-82, Revision 2, Guide to Industrial Control Systems (ICS) Security, May 2015. https://doi.org/10.6028/NIST.SP.800-82r2 [SP 800-88] National Institute of Standards and Technology Special Publication 800-88, Guidelines for Media Sanitization, December 2014. https://doi.org/10.6028/NIST.SP.800-88r1 [SP 800-128] National Institute of Standards and processes in NIST Special Publication 800-160, Volume 1 [SP 800-160 v1], with the relevant tasks in the RMF; \u2022 To integrate security-related, supply chain risk management (SCRM) concepts into the RMF to address untrustworthy suppliers, insertion of counterfeits, tampering, unauthorized production, theft, insertion of malicious code, and poor manufacturing and development practices throughout the SDLC; and \u2022 To allow for an organization-generated control selection approach to complement the traditional baseline control selection approach and support the use of the consolidated control catalog in NIST Special Publication 800-53, Revision 5.",
+          "support": 0.545
+        }
+      ],
+      "key_facts_expected": [
+        "trustworthy"
+      ],
+      "key_facts_found": [
+        "trustworthy"
+      ],
+      "key_fact_recall": 1.0,
+      "token_f1": 0.021
+    },
+    {
+      "id": "q29",
+      "question": "What kind of information does SP 800-171 Rev 3 protect on nonfederal systems?",
+      "gold_doc": "800-171r3",
+      "gold_answer": "Controlled unclassified information (CUI).",
+      "retrieved_docs": [
+        "800-53r5",
+        "800-171r3",
+        "800-150"
+      ],
+      "answer": "(National Institute of Standards and Technology, Gaithersburg, MD), NIST Special Publication (SP) 800-167. https://doi.org/10.6028/NIST.SP.800-167 [SP 800-171] Ross RS, Pillitteri VY, Dempsey KL, Riddle M, Guissanie G (2020) Protecting Controlled Unclassified Information in Nonfederal Systems and Organizations. (National Institute of Standards and Technology, Gaithersburg, MD), NIST Special Publication (SP) 800-171, Rev. February 2007. http://dx.doi.org/10.6028/NIST.SP.800-94 [15] NIST SP 800-137, Information Security Continuous Monitoring (ISCM) for Federal Information Systems and Organizations, September 2011. http://dx.doi.org/10.6028/NIST.SP.800-137 [16] NIST SP 800-171, Protecting Controlled Unclassified Information in Nonfederal Information Systems and Organizations, June 2015 (updated 01-14-2016). http://dx.doi.org/10.6028/NIST.SP.800-171 [17] ISAO Standards Organization, Information Sharing and Analysis Organization Standards Organization Product Outline v0.2, May 2, 2016. https://www.isao.org/drafts/isao-so-product-outline-v0-2 [accessed 9/30/2016] [18] NIST IR 7298 Revision 2, Glossary of Key Information Security Terms, May 2013. http://dx.doi.org/10.6028/NIST.IR.7298r2 [19] NIST SP 800-83 Revision 1, Guide to Malware Incident Prevention and Handling for Desktops and Laptops, July 2013. http://dx.doi.org/10.6028/NIST.SP.800-83r1",
+      "citations": [
+        {
+          "doc_id": "800-53r5",
+          "page_start": 415,
+          "page_end": 415
+        },
+        {
+          "doc_id": "800-53r5",
+          "page_start": 415,
+          "page_end": 415
+        },
+        {
+          "doc_id": "800-150",
+          "page_start": 42,
+          "page_end": 43
+        }
+      ],
+      "hit@1": 0,
+      "hit@3": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "first_gold_rank": 2,
+      "mrr": 0.5,
+      "faithfulness": 1.0,
+      "mean_support": 1.0,
+      "sentence_support": [
+        {
+          "sentence": "(National Institute of Standards and Technology, Gaithersburg, MD), NIST Special Publication (SP) 800-167. https://doi.org/10.6028/NIST.SP.800-167 [SP 800-171] Ross RS, Pillitteri VY, Dempsey KL, Riddle M, Guissanie G (2020) Protecting Controlled Unclassified Information in Nonfederal Systems and Organizations.",
+          "support": 1.0
+        },
+        {
+          "sentence": "(National Institute of Standards and Technology, Gaithersburg, MD), NIST Special Publication (SP) 800-171, Rev.",
+          "support": 1.0
+        },
+        {
+          "sentence": "February 2007. http://dx.doi.org/10.6028/NIST.SP.800-94 [15] NIST SP 800-137, Information Security Continuous Monitoring (ISCM) for Federal Information Systems and Organizations, September 2011. http://dx.doi.org/10.6028/NIST.SP.800-137 [16] NIST SP 800-171, Protecting Controlled Unclassified Information in Nonfederal Information Systems and Organizations, June 2015 (updated 01-14-2016). http://dx.doi.org/10.6028/NIST.SP.800-171 [17] ISAO Standards Organization, Information Sharing and Analysis Organization Standards Organization Product Outline v0.2, May 2, 2016. https://www.isao.org/drafts/isao-so-product-outline-v0-2 [accessed 9/30/2016] [18] NIST IR 7298 Revision 2, Glossary of Key Information Security Terms, May 2013. http://dx.doi.org/10.6028/NIST.IR.7298r2 [19] NIST SP 800-83 Revision 1, Guide to Malware Incident Prevention and Handling for Desktops and Laptops, July 2013. http://dx.doi.org/10.6028/NIST.SP.800-83r1",
+          "support": 1.0
+        }
+      ],
+      "key_facts_expected": [
+        "controlled unclassified information"
+      ],
+      "key_facts_found": [
+        "controlled unclassified information"
+      ],
+      "key_fact_recall": 1.0,
+      "token_f1": 0.043
+    },
+    {
+      "id": "q30",
+      "question": "How many of the SP 800-53 control families line up with the FIPS 200 minimum security requirements?",
+      "gold_doc": "800-53r5",
+      "gold_answer": "17 of the 20 control families.",
+      "retrieved_docs": [
+        "800-53r5",
+        "800-144",
+        "800-37r2"
+      ],
+      "answer": "The 25 Of the 20 control families in NIST SP 800-53, 17 are aligned with the minimum security requirements in [FIPS 200]. Publication Title FIPS 199 Standards for Security Categorization of Federal Information and Information Systems FIPS 200 Minimum Security Requirements for Federal Information and Information Systems SP 800-18 Guide for Developing Security Plans for Federal Information Systems SP 800-34, Revision 1 Contingency Planning Guide for Federal Information Systems SP 800-37, Revision 1 Guide for Applying the Risk Management Framework to Federal Information Systems SP 800-39 Managing Information Security Risk SP 800-53, Revision 3 Recommended Security Controls for Federal Information Systems and Organizations SP 800-53, Appendix J Privacy Control Catalog SP 800-53A, Revision 1 Guide for Assessing the Security Controls in Federal Information Systems SP 800-60 Guide for Mapping Types of Information and Information Systems to Security Categories SP 800-61, Revision 1 Computer Security Incident Handling Guide SP 800-64, Revision 2 Security Considerations in the System Development Life Cycle SP 800-86 Guide to Integrating Forensic Techniques into References: [FIPS 199]; [FIPS 200]; [SP 800-30]; [SP 800-53]; [SP 800-53B]; [SP 800-160 v1] (System Requirements Definition, Architecture Definition, and Design Definition Processes); [SP 800-161] (Respond and Chapter 3); [IR 8062]; [IR 8179]; [CNSSI 1253]; [NIST CSF] (Core [Identify, Protect, Detect, Respond, Recover Functions]; Profiles).",
+      "citations": [
+        {
+          "doc_id": "800-53r5",
+          "page_start": 35,
+          "page_end": 36
+        },
+        {
+          "doc_id": "800-144",
+          "page_start": 10,
+          "page_end": 10
+        },
+        {
+          "doc_id": "800-37r2",
+          "page_start": 70,
+          "page_end": 71
+        }
+      ],
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "first_gold_rank": 1,
+      "mrr": 1.0,
+      "faithfulness": 1.0,
+      "mean_support": 0.851,
+      "sentence_support": [
+        {
+          "sentence": "The 25 Of the 20 control families in NIST SP 800-53, 17 are aligned with the minimum security requirements in [FIPS 200].",
+          "support": 1.0
+        },
+        {
+          "sentence": "Publication Title FIPS 199 Standards for Security Categorization of Federal Information and Information Systems FIPS 200 Minimum Security Requirements for Federal Information and Information Systems SP 800-18 Guide for Developing Security Plans for Federal Information Systems SP 800-34, Revision 1 Contingency Planning Guide for Federal Information Systems SP 800-37, Revision 1 Guide for Applying the Risk Management Framework to Federal Information Systems SP 800-39 Managing Information Security Risk SP 800-53, Revision 3 Recommended Security Controls for Federal Information Systems and Organizations SP 800-53, Appendix J Privacy Control Catalog SP 800-53A, Revision 1 Guide for Assessing the Security Controls in Federal Information Systems SP 800-60 Guide for Mapping Types of Information and Information Systems to Security Categories SP 800-61, Revision 1 Computer Security Incident Handling Guide SP 800-64, Revision 2 Security Considerations in the System Development Life Cycle SP 800-86 Guide to Integrating Forensic Techniques into References: [FIPS 199]; [FIPS 200]; [SP 800-30]; [SP 800-53]; [SP 800-53B]; [SP 800-160 v1] (System Requirements Definition, Architecture Definition, and Design Definition Processes); [SP 800-161] (Respond and Chapter 3); [IR 8062]; [IR 8179]; [CNSSI 1253]; [NIST CSF] (Core [Identify, Protect, Detect, Respond, Recover Functions]; Profiles).",
+          "support": 0.701
+        }
+      ],
+      "key_facts_expected": [
+        "17"
+      ],
+      "key_facts_found": [
+        "17"
+      ],
+      "key_fact_recall": 1.0,
+      "token_f1": 0.044
+    }
+  ]
+}

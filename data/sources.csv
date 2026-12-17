@@ -1,0 +1,26 @@
+doc_id,title,url,file
+800-115,Technical Guide to Information Security Testing and Assessment,https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-115.pdf,800-115.pdf
+800-122,Guide to Protecting the Confidentiality of Personally Identifiable Information (PII),https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-122.pdf,800-122.pdf
+800-123,Guide to General Server Security,https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-123.pdf,800-123.pdf
+800-124r2,Guidelines for Managing the Security of Mobile Devices in the Enterprise,https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-124r2.pdf,800-124r2.pdf
+800-137,Information Security Continuous Monitoring (ISCM) for Federal Information Systems and Organizations,https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-137.pdf,800-137.pdf
+800-144,Guidelines on Security and Privacy in Public Cloud Computing,https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-144.pdf,800-144.pdf
+800-150,Guide to Cyber Threat Information Sharing,https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-150.pdf,800-150.pdf
+800-160v1r1,Engineering Trustworthy Secure Systems,https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-160v1r1.pdf,800-160v1r1.pdf
+800-171r3,Protecting Controlled Unclassified Information in Nonfederal Systems and Organizations,https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-171r3.pdf,800-171r3.pdf
+800-190,Application Container Security Guide,https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-190.pdf,800-190.pdf
+800-204,Security Strategies for Microservices-based Application Systems,https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-204.pdf,800-204.pdf
+800-207,Zero Trust Architecture,https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207.pdf,800-207.pdf
+800-209,Security Guidelines for Storage Infrastructure,https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-209.pdf,800-209.pdf
+800-218,Secure Software Development Framework (SSDF) Version 1.1,https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf,800-218.pdf
+800-30r1,Guide for Conducting Risk Assessments,https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-30r1.pdf,800-30r1.pdf
+800-37r2,Risk Management Framework for Information Systems and Organizations,https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-37r2.pdf,800-37r2.pdf
+800-40r4,Guide to Enterprise Patch Management Planning: Preventive Maintenance for Technology,https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-40r4.pdf,800-40r4.pdf
+800-52r2,Guidelines for the Selection Configuration and Use of Transport Layer Security (TLS) Implementations,https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-52r2.pdf,800-52r2.pdf
+800-53r5,Security and Privacy Controls for Information Systems and Organizations,https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf,800-53r5.pdf
+800-57pt1r5,Recommendation for Key Management: Part 1 - General,https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-57pt1r5.pdf,800-57pt1r5.pdf
+800-61r3,Incident Response Recommendations and Considerations for Cybersecurity Risk Management,https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf,800-61r3.pdf
+800-63b-4,Digital Identity Guidelines: Authentication and Lifecycle Management,https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf,800-63b-4.pdf
+800-82r3,Guide to Operational Technology (OT) Security,https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf,800-82r3.pdf
+800-88r2,Guidelines for Media Sanitization,https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-88r2.pdf,800-88r2.pdf
+800-92,Guide to Computer Security Log Management,https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-92.pdf,800-92.pdf
